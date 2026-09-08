@@ -3,222 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Session 1: Project Launch: Why Systems Analysis &amp; Design Matters  Unit 35 Systems Analysis &amp; Design</title>
+<title>Module 1: Project Launch: Why Systems Analysis &amp; Design Matters — Systems Analysis &amp; Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#1a1a2e; --navy-deep:#12121f; --blue-dark:#16213e;
-  --gold:#d4a843; --gold-soft:#e9c977; --ink:#ffffff; --ink-dim:#c7cbe0;
-  --line:rgba(212,168,67,0.22);
-  --ok:#2ecc71; --warn:#f39c12; --err:#e74c3c;
-  --radius:14px; --serif:'Fraunces','Georgia',serif; --sans:'Inter',system-ui,sans-serif;
-  --mono:'JetBrains Mono','Consolas',monospace;
+  --navy:#141a2b; --navy-deep:#0d1120; --sidebar:#161c30; --sidebar-hover:#1f2740;
+  --gold:#c8912b; --gold-soft:#e3ac47; --on-gold:#1a1305;
+  --bg:#f5f6fa; --surface:#ffffff; --surface-2:#f0f2f8;
+  --ink:#171b28; --ink-dim:#5b6376; --line:#e3e6ef;
+  --ok:#1c9a55; --ok-bg:#e7f7ee; --warn:#b9720f; --err:#c8392c; --err-bg:#fceeec;
+  --radius:12px; --radius-lg:16px;
+  --serif:'Fraunces','Georgia',serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono','Consolas',monospace;
+  --shadow:0 1px 2px rgba(20,20,40,0.04), 0 8px 24px -12px rgba(20,20,40,0.10);
 }
-[data-theme="light"]{
-  --navy:#f4f2ea; --navy-deep:#ffffff; --blue-dark:#eae6d8;
-  --ink:#1a1a2e; --ink-dim:#3c3c50; --line:rgba(26,26,46,0.15);
+[data-theme="dark"]{
+  --bg:#0d1120; --surface:#141a2b; --surface-2:#1a2138;
+  --ink:#eef0f7; --ink-dim:#a9b0c4; --line:#262e48;
+  --ok-bg:rgba(28,154,85,0.14); --err-bg:rgba(200,57,44,0.14);
+  --shadow:0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0; font-family:var(--sans); background:
-    radial-gradient(1100px 700px at 85% -10%, rgba(212,168,67,0.10), transparent 60%),
-    radial-gradient(900px 600px at -10% 110%, rgba(212,168,67,0.06), transparent 55%),
-    var(--navy);
-  color:var(--ink); min-height:100vh; display:flex; flex-direction:column;
-  transition:background .3s ease,color .3s ease;
+  margin:0; font-family:var(--sans); background:var(--bg); color:var(--ink);
+  min-height:100vh; display:flex; flex-direction:column;
 }
-a{color:var(--gold-soft)}
-.skip-link{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--navy-deep);padding:.6rem 1rem;z-index:999}
-.skip-link:focus{left:1rem;top:1rem}
+a{color:var(--gold)}
+[data-theme="dark"] a{color:var(--gold-soft)}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--on-gold);padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0}
+.skip-link:focus{left:0;top:0}
 
 /* ===== Top bar ===== */
 header.topbar{
-  display:flex; align-items:center; gap:1rem; padding:.7rem 1.2rem;
-  background:linear-gradient(180deg, var(--blue-dark), var(--navy-deep));
-  border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50;
-  flex-wrap:wrap;
+  display:flex; align-items:center; gap:.7rem; padding:.65rem 1.1rem;
+  background:var(--sidebar); border-bottom:1px solid rgba(255,255,255,0.06);
+  position:sticky; top:0; z-index:60; flex-wrap:wrap; color:#e9ebf3;
 }
-.brand{display:flex;align-items:baseline;gap:.5rem;font-family:var(--serif);}
-.brand .unit{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-family:var(--sans);font-weight:600}
-.brand .title{font-size:1.05rem;font-weight:600}
+.brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:#fff}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--on-gold);font-size:.8rem;flex-shrink:0}
+.brand .unit{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#a9b0c4;display:block}
+.brand .title{font-size:.92rem;font-weight:600;display:block}
+.crumb{font-size:.82rem;color:#a9b0c4;display:flex;align-items:center;gap:.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb b{color:#fff;font-weight:600}
 .topbar-spacer{flex:1}
-.topbar button, .topbar select, .topbar input[type=text]{
-  background:rgba(255,255,255,0.05); color:var(--ink); border:1px solid var(--line);
-  border-radius:9px; padding:.45rem .65rem; font-family:var(--sans); font-size:.82rem; cursor:pointer;
+.topbar button, .topbar input[type=text]{
+  background:rgba(255,255,255,0.07); color:#fff; border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px; padding:.42rem .6rem; font-family:var(--sans); font-size:.8rem; cursor:pointer;
 }
-.topbar button:hover{background:rgba(212,168,67,0.18); border-color:var(--gold)}
-.topbar button:focus-visible, a:focus-visible, .card:focus-visible, .choice:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.topbar button:hover{background:rgba(255,255,255,0.13)}
+.topbar button:focus-visible, a:focus-visible, .lesson-link:focus-visible, .choice:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 #search-box{width:150px}
-#timer{font-family:var(--mono); color:var(--gold-soft); font-size:.85rem; min-width:4.2em; text-align:center}
+.progress-pill{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:.35rem .8rem .35rem .5rem;font-size:.74rem;color:#cfd3e3}
+.progress-pill .ring{width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--pct,0)*1%), rgba(255,255,255,0.15) 0);flex-shrink:0}
 
-/* progress bar */
-.progress-wrap{height:5px;width:100%;background:rgba(255,255,255,0.06)}
-.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:0%;transition:width .3s ease}
+/* progress bar (reading progress on lesson pages) */
+.progress-wrap{height:3px;width:100%;background:var(--line)}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:0%;transition:width .25s ease}
 
-/* ===== Layout ===== */
+/* ===== Layout: sidebar + content ===== */
 .layout{display:flex;flex:1;min-height:0}
 nav.toc{
-  width:270px; flex-shrink:0; background:var(--navy-deep); border-right:1px solid var(--line);
-  overflow-y:auto; padding:1rem .6rem; transition:margin-left .25s ease;
+  width:288px; flex-shrink:0; background:var(--sidebar); color:#dfe2ee;
+  overflow-y:auto; padding:1.1rem .7rem 2rem; transition:margin-left .2s ease;
 }
-nav.toc.collapsed{margin-left:-270px}
-nav.toc h2{font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--gold-soft); padding:.4rem .6rem;margin:0}
-nav.toc .hour-group{margin-bottom:.3rem}
-nav.toc .hour-label{font-size:.68rem;color:var(--ink-dim);padding:.3rem .6rem;text-transform:uppercase;letter-spacing:.08em}
+nav.toc.collapsed{margin-left:-288px}
+nav.toc a.back{display:flex;align-items:center;gap:.4rem;color:#a9b0c4;text-decoration:none;font-size:.78rem;padding:.3rem .5rem 1rem;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:.7rem}
+nav.toc a.back:hover{color:#fff}
+nav.toc h2{font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:#8890a8; padding:.3rem .5rem;margin:1rem 0 .2rem}
+nav.toc h2:first-of-type{margin-top:0}
+nav.toc .part-label{font-size:.66rem;color:#7c84a0;padding:.55rem .5rem .3rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 nav.toc button.toc-item{
-  display:block; width:100%; text-align:left; background:none; border:none; color:var(--ink-dim);
-  padding:.4rem .6rem; border-radius:8px; font-size:.83rem; cursor:pointer; border-left:3px solid transparent;
+  display:flex; align-items:center; gap:.5rem; width:100%; text-align:left; background:none; border:none; color:#c3c8db;
+  padding:.42rem .5rem; border-radius:8px; font-size:.83rem; cursor:pointer; border-left:2px solid transparent; line-height:1.3;
 }
-nav.toc button.toc-item:hover{background:rgba(212,168,67,0.10); color:var(--ink)}
-nav.toc button.toc-item.active{border-left-color:var(--gold); color:var(--gold-soft); background:rgba(212,168,67,0.08)}
-nav.toc button.toc-item.done::after{content:" ✓"; color:var(--ok)}
-nav.toc button.toc-item.bookmarked::before{content:"★ "; color:var(--gold)}
+nav.toc button.toc-item .dot{width:5px;height:5px;border-radius:50%;background:#4b5372;flex-shrink:0}
+nav.toc button.toc-item:hover{background:var(--sidebar-hover); color:#fff}
+nav.toc button.toc-item.active{border-left-color:var(--gold); color:#fff; background:var(--sidebar-hover); font-weight:600}
+nav.toc button.toc-item.active .dot{background:var(--gold)}
+nav.toc button.toc-item.done .dot{background:var(--ok)}
+nav.toc button.toc-item .bm{margin-left:auto;color:var(--gold-soft);font-size:.8rem;flex-shrink:0}
 
-main.stage{flex:1; display:flex; flex-direction:column; min-width:0; position:relative}
-#slide-container{flex:1; overflow-y:auto; padding:2.4rem clamp(1rem,5vw,4rem)}
-.slide{max-width:920px; margin:0 auto; animation:rise .35s ease both}
-@keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+main.stage{flex:1; display:flex; flex-direction:column; min-width:0; position:relative; background:var(--bg)}
+#slide-container{flex:1; overflow-y:auto; padding:2rem clamp(1.1rem,5vw,3.4rem) 1rem}
+.slide{max-width:760px; margin:0 auto; animation:rise .3s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.slide{animation:none}}
 
-.slide-kicker{display:flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:.6rem;flex-wrap:wrap}
-.slide-kicker .sid{font-family:var(--mono); background:rgba(212,168,67,0.14); border:1px solid var(--line); padding:.12rem .5rem; border-radius:20px}
-.slide-kicker .crit{background:rgba(46,204,113,0.14); color:var(--ok); border:1px solid rgba(46,204,113,0.35); padding:.1rem .5rem; border-radius:20px; font-family:var(--mono)}
-h1.slide-title{font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3vw,2.15rem); margin:0 0 1.1rem; line-height:1.2}
-.slide-body{font-size:1.02rem; line-height:1.65; color:var(--ink-dim)}
-.slide-body h3{color:var(--ink); font-family:var(--serif); font-weight:600; font-size:1.12rem; margin:1.3rem 0 .5rem}
-.slide-body ul,.slide-body ol{padding-left:1.3rem}
-.slide-body li{margin-bottom:.45rem}
+.lesson-toolbar{display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem;flex-wrap:wrap}
+.lesson-toolbar .sid{font-family:var(--mono); font-size:.72rem; color:var(--ink-dim); background:var(--surface-2); border:1px solid var(--line); padding:.15rem .55rem; border-radius:20px}
+.lesson-toolbar .kicker{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.lesson-toolbar .crit{background:var(--ok-bg); color:var(--ok); border:1px solid rgba(28,154,85,0.3); padding:.1rem .5rem; border-radius:20px; font-family:var(--mono); font-size:.68rem}
+.lesson-toolbar .spacer{flex:1}
+.lesson-toolbar .icon-btn{background:var(--surface); border:1px solid var(--line); color:var(--ink-dim); border-radius:8px; padding:.35rem .6rem; font-size:.8rem; cursor:pointer}
+.lesson-toolbar .icon-btn:hover{border-color:var(--gold); color:var(--ink)}
+.lesson-toolbar .icon-btn.on{color:var(--gold); border-color:var(--gold); background:var(--ok-bg)}
+
+h1.slide-title{font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3vw,2.05rem); margin:0 0 1.15rem; line-height:1.22; color:var(--ink)}
+.slide-body{font-size:1rem; line-height:1.72; color:var(--ink-dim)}
+.slide-body h3{color:var(--ink); font-family:var(--serif); font-weight:600; font-size:1.08rem; margin:1.4rem 0 .55rem}
+.slide-body ul,.slide-body ol{padding-left:1.25rem}
+.slide-body li{margin-bottom:.5rem}
 .slide-body strong{color:var(--ink)}
-.slide-body table{width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.92rem}
-.slide-body th,.slide-body td{border:1px solid var(--line); padding:.5rem .6rem; text-align:left}
-.slide-body th{background:rgba(212,168,67,0.10); color:var(--ink)}
-.term{color:var(--navy-deep); background:var(--gold-soft); padding:.02rem .4rem; border-radius:5px; font-weight:600; font-size:.92em}
-[data-theme="light"] .term{color:#fff; background:#8a6a1f}
+.slide-body p{margin:0 0 .9rem}
+.slide-body table{width:100%; border-collapse:collapse; margin:1rem 0; font-size:.9rem; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.slide-body th,.slide-body td{border-bottom:1px solid var(--line); padding:.55rem .65rem; text-align:left}
+.slide-body th{background:var(--surface-2); color:var(--ink); font-weight:600}
+.slide-body tr:last-child td{border-bottom:none}
+.term{color:var(--on-gold); background:var(--gold-soft); padding:.03rem .4rem; border-radius:5px; font-weight:600; font-size:.92em}
 
-.terms-row{margin-top:1.2rem; display:flex; flex-wrap:wrap; gap:.4rem}
-.terms-row .chip{border:1px solid var(--line); color:var(--gold-soft); padding:.2rem .6rem; border-radius:20px; font-size:.76rem}
+.terms-row{margin-top:1.3rem; display:flex; flex-wrap:wrap; gap:.4rem; align-items:center}
+.terms-row .lbl{font-size:.72rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;margin-right:.2rem}
+.terms-row .chip{border:1px solid var(--line); background:var(--surface-2); color:var(--ink-dim); padding:.2rem .6rem; border-radius:20px; font-size:.76rem}
 
-.think-box{margin-top:1.4rem; background:rgba(212,168,67,0.07); border:1px dashed var(--gold); border-radius:var(--radius); padding:1rem 1.2rem}
-.think-box .label{font-weight:700; color:var(--gold-soft); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em}
+.think-box{margin-top:1.5rem; background:var(--surface-2); border-left:3px solid var(--gold); border-radius:0 var(--radius) var(--radius) 0; padding:.95rem 1.15rem}
+.think-box .label{font-weight:700; color:var(--ink); font-size:.8rem; display:flex; align-items:center; gap:.4rem; margin-bottom:.3rem}
+.think-box .body{color:var(--ink-dim); font-size:.93rem}
 
-.activity{margin-top:1.6rem; background:var(--blue-dark); border:1px solid var(--line); border-radius:var(--radius); padding:1.3rem}
-[data-theme="light"] .activity{background:#efe9d6}
-.activity .a-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold-soft); margin-bottom:.6rem; font-weight:700}
-.choice{display:block; width:100%; text-align:left; background:rgba(255,255,255,0.04); border:1px solid var(--line); color:var(--ink); padding:.6rem .8rem; border-radius:10px; margin-bottom:.5rem; cursor:pointer; font-size:.94rem}
-.choice:hover{border-color:var(--gold)}
-.choice.correct{background:rgba(46,204,113,0.18); border-color:var(--ok)}
-.choice.wrong{background:rgba(231,76,60,0.18); border-color:var(--err)}
-.feedback{margin-top:.6rem; padding:.6rem .8rem; border-radius:10px; font-size:.9rem}
-.feedback.ok{background:rgba(46,204,113,0.14); color:var(--ok)}
-.feedback.no{background:rgba(231,76,60,0.14); color:#f5a89f}
-textarea.fillin{width:100%; min-height:110px; background:rgba(0,0,0,0.2); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:.7rem; font-family:var(--sans); font-size:.92rem}
-[data-theme="light"] textarea.fillin{background:#fff}
-.save-note{font-size:.75rem; color:var(--ink-dim); margin-top:.4rem}
-.checklist label{display:flex; gap:.6rem; align-items:flex-start; margin-bottom:.5rem; font-size:.92rem}
-.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem}
-.match-col .m-item{background:rgba(255,255,255,0.04); border:1px solid var(--line); padding:.55rem .7rem; border-radius:9px; margin-bottom:.5rem; cursor:pointer; font-size:.9rem}
-.match-col .m-item.sel{border-color:var(--gold)}
-.match-col .m-item.locked{border-color:var(--ok); background:rgba(46,204,113,0.12); cursor:default}
+.activity{margin-top:1.7rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:1.3rem 1.4rem; box-shadow:var(--shadow)}
+.activity .a-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); margin-bottom:.7rem; font-weight:700; display:flex; align-items:center; gap:.4rem}
+.activity .a-label .n{background:var(--gold); color:var(--on-gold); border-radius:20px; padding:.05rem .55rem; font-family:var(--mono)}
+.activity p.q-text{font-weight:600; color:var(--ink); margin-bottom:.7rem}
+.choice{display:block; width:100%; text-align:left; background:var(--surface-2); border:1px solid var(--line); color:var(--ink); padding:.62rem .85rem; border-radius:10px; margin-bottom:.5rem; cursor:pointer; font-size:.92rem}
+.choice:hover:not(:disabled){border-color:var(--gold)}
+.choice:disabled{cursor:default}
+.choice.correct{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.choice.wrong{background:var(--err-bg); border-color:var(--err); color:var(--err)}
+.feedback{margin-top:.6rem; padding:.6rem .8rem; border-radius:10px; font-size:.88rem; display:flex; gap:.5rem; align-items:flex-start}
+.feedback.ok{background:var(--ok-bg); color:var(--ok)}
+.feedback.no{background:var(--err-bg); color:var(--err)}
+textarea.fillin{width:100%; min-height:110px; background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:.7rem; font-family:var(--sans); font-size:.9rem}
+.save-note{font-size:.74rem; color:var(--ink-dim); margin-top:.5rem; display:flex; align-items:center; gap:.35rem}
+.checklist label{display:flex; gap:.6rem; align-items:flex-start; margin-bottom:.55rem; font-size:.9rem; cursor:pointer}
+.checklist input{margin-top:.2rem; accent-color:var(--gold)}
+.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem}
+.match-col .m-item{background:var(--surface-2); border:1px solid var(--line); padding:.55rem .7rem; border-radius:9px; margin-bottom:.5rem; cursor:pointer; font-size:.88rem}
+.match-col .m-item.sel{border-color:var(--gold); background:var(--ok-bg)}
+.match-col .m-item.locked{border-color:var(--ok); background:var(--ok-bg); color:var(--ok); cursor:default}
 .calc-row{display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:.9rem}
-.calc-row label{display:flex; flex-direction:column; font-size:.78rem; color:var(--ink-dim); gap:.3rem}
-.calc-row input{background:rgba(0,0,0,0.2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:.45rem .6rem; width:150px}
-[data-theme="light"] .calc-row input{background:#fff}
-.calc-out{font-family:var(--mono); font-size:1.05rem; color:var(--gold-soft); background:rgba(212,168,67,0.08); padding:.7rem 1rem; border-radius:10px}
+.calc-row label{display:flex; flex-direction:column; font-size:.76rem; color:var(--ink-dim); gap:.3rem}
+.calc-row input{background:var(--surface-2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:.45rem .6rem; width:150px}
+.calc-out{font-family:var(--mono); font-size:1rem; color:var(--ink); background:var(--surface-2); padding:.7rem 1rem; border-radius:10px; border:1px solid var(--line)}
+.qset-item{padding:1rem 0; border-top:1px solid var(--line)}
+.qset-item:first-child{border-top:none; padding-top:0}
+.qset-progress{font-size:.76rem;color:var(--ink-dim);margin-bottom:.9rem}
 
-details.notes{margin-top:1.4rem}
-details.notes summary{cursor:pointer; color:var(--gold-soft); font-size:.82rem}
-details.notes .n-body{margin-top:.5rem; font-size:.88rem; color:var(--ink-dim); border-left:2px solid var(--gold); padding-left:.8rem}
+details.notes{margin-top:1.6rem; background:var(--surface-2); border-radius:var(--radius); border:1px solid var(--line)}
+details.notes summary{cursor:pointer; color:var(--ink); font-size:.85rem; font-weight:600; padding:.7rem 1rem; list-style:none; display:flex; align-items:center; gap:.5rem}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary::before{content:"▸"; color:var(--gold); transition:transform .15s ease}
+details.notes[open] summary::before{transform:rotate(90deg)}
+details.notes .n-body{padding:0 1rem 1rem 2rem; font-size:.88rem; color:var(--ink-dim); line-height:1.6}
 
-/* controls */
-.controls{display:flex; align-items:center; gap:.6rem; padding:.7rem 1.2rem; border-top:1px solid var(--line); background:var(--navy-deep); flex-wrap:wrap}
-.controls .nav-btn{background:var(--gold); color:var(--navy-deep); border:none; font-weight:700; padding:.5rem 1rem; border-radius:9px; cursor:pointer; font-size:.86rem}
-.controls .nav-btn:disabled{opacity:.35; cursor:not-allowed}
-.controls .ghost{background:rgba(255,255,255,0.06); color:var(--ink); border:1px solid var(--line); padding:.5rem .7rem; border-radius:9px; cursor:pointer; font-size:.9rem}
-#counter{font-family:var(--mono); font-size:.82rem; color:var(--ink-dim); min-width:5em; text-align:center}
-.controls .spacer{flex:1}
+/* bottom docs-style prev/next */
+.lesson-nav{display:flex; gap:.9rem; padding:1.4rem clamp(1.1rem,5vw,3.4rem) 2rem; max-width:760px; margin:1rem auto 0; border-top:1px solid var(--line)}
+.lesson-nav a{flex:1; text-decoration:none; border:1px solid var(--line); border-radius:var(--radius-lg); padding:.9rem 1.1rem; color:var(--ink); background:var(--surface); transition:border-color .15s ease, transform .15s ease}
+.lesson-nav a:hover{border-color:var(--gold); transform:translateY(-1px)}
+.lesson-nav a.next{text-align:right; margin-left:auto}
+.lesson-nav .dir{display:block;font-size:.7rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+.lesson-nav .lbl{display:block;font-weight:600;font-family:var(--serif);font-size:1rem}
+.lesson-nav a.disabled{opacity:.35; pointer-events:none}
+
+/* legacy control bar (kept minimal, mobile-friendly) */
+.controls{display:none}
 
 /* search */
-#search-panel{position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:flex-start; justify-content:center; z-index:200; padding-top:8vh}
+#search-panel{position:fixed; inset:0; background:rgba(10,12,20,0.5); display:none; align-items:flex-start; justify-content:center; z-index:200; padding-top:8vh}
 #search-panel.open{display:flex}
-#search-results{background:var(--navy-deep); border:1px solid var(--line); border-radius:var(--radius); width:min(640px,92vw); max-height:70vh; overflow:auto; padding:1rem}
-#search-results .res{padding:.6rem .5rem; border-bottom:1px solid var(--line); cursor:pointer}
-#search-results .res:hover{background:rgba(212,168,67,0.1)}
-#search-results .res b{color:var(--gold-soft)}
+#search-results{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); width:min(640px,92vw); max-height:70vh; overflow:auto; padding:1rem; box-shadow:var(--shadow)}
+#search-results .res{padding:.65rem .5rem; border-bottom:1px solid var(--line); cursor:pointer; color:var(--ink)}
+#search-results .res:hover{background:var(--surface-2)}
+#search-results .res b{color:var(--gold)}
 
-footer.site{padding:.6rem 1.2rem; font-size:.75rem; color:var(--ink-dim); text-align:center; border-top:1px solid var(--line); background:var(--navy-deep)}
-footer.site a{color:var(--gold-soft)}
+footer.site{padding:.8rem 1.2rem; font-size:.74rem; color:var(--ink-dim); text-align:center; border-top:1px solid var(--line); background:var(--surface)}
+footer.site a{color:var(--gold)}
 
-/* toast */
-#toast{position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); background:var(--gold); color:var(--navy-deep); padding:.5rem 1rem; border-radius:20px; font-size:.82rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:300}
+#toast{position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:.55rem 1.1rem; border-radius:20px; font-size:.82rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:300}
 #toast.show{opacity:1}
 
-@media (max-width:880px){
-  nav.toc{position:fixed; left:0; top:52px; bottom:0; z-index:80; box-shadow:10px 0 30px rgba(0,0,0,0.4)}
+@media (max-width:900px){
+  nav.toc{position:fixed; left:0; top:53px; bottom:0; z-index:80; box-shadow:10px 0 30px rgba(0,0,0,0.25)}
   nav.toc.collapsed{margin-left:-100%}
   #search-box{width:100px}
+  .crumb{display:none}
+  .lesson-nav{flex-direction:column}
+  .lesson-nav a.next{margin-left:0}
 }
 
 @media print{
-  header.topbar, nav.toc, .controls, .progress-wrap, footer.site, #toast, #search-panel{display:none !important}
+  header.topbar, nav.toc, .lesson-nav, .progress-wrap, footer.site, #toast, #search-panel, .lesson-toolbar .icon-btn{display:none !important}
   body{background:#fff; color:#111}
-  .slide{page-break-after:always; max-width:100%}
-  .slide-body{color:#222}
+  .slide{max-width:100%}
   #slide-container{overflow:visible; height:auto}
   main.stage{overflow:visible}
 }
 </style>
 </head>
 <body>
-<a href="#slide-container" class="skip-link">Skip to slide content</a>
+<a href="#slide-container" class="skip-link">Skip to lesson content</a>
 <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
 
 <header class="topbar">
-  <button id="toc-toggle" class="ghost" aria-label="Toggle table of contents">☰</button>
-  <div class="brand"><span class="unit">Unit 35 · HND Computing L5</span><span class="title">Session 1  Project Launch: Why Systems Analysis &amp; Design Matters</span></div>
+  <button id="toc-toggle" class="icon-btn" aria-label="Toggle lesson list" style="background:rgba(255,255,255,0.07);color:#fff;border-color:rgba(255,255,255,0.1)">☰</button>
+  <a href="index.html" class="brand"><span class="mark">SA</span><span><span class="unit">Systems Analysis &amp; Design</span><span class="title">Module 1</span></span></a>
+  <span class="crumb">/ <span id="crumb-lesson">Project Launch: Why Systems Analysis &amp; Design Matters</span></span>
   <div class="topbar-spacer"></div>
-  <span id="timer" title="Session timer">3:00:00</span>
-  <button id="timer-start" class="ghost" title="Start 3-hour countdown">▶</button>
-  <button id="timer-reset" class="ghost" title="Reset timer">↺</button>
-  <button id="notes-toggle" class="ghost">📝 Notes</button>
-  <button id="search-btn" class="ghost">🔍 Search</button>
-  <button id="print-btn" class="ghost">🖨️ Print</button>
-  <button id="theme-toggle" class="ghost">🌙 Dark</button>
-  <a href="index.html" class="ghost" style="text-decoration:none;display:inline-block">🏠 Course</a>
+  <button id="search-btn">🔍<span class="sr-only"> Search</span></button>
+  <div class="progress-pill"><span class="ring" id="progress-ring" style="--pct:0"></span><span id="progress-label">0% complete</span></div>
+  <button id="theme-toggle">🌙 Dark</button>
 </header>
 
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="Session slide list">
-    <h2>Session 1 slides</h2>
+  <nav class="toc" id="toc" aria-label="Module lesson list">
+    <a class="back" href="index.html">← All modules</a>
+    <h2>Module 1 · 3 hours</h2>
     <div id="toc-list"></div>
   </nav>
   <main class="stage">
     <div id="slide-container"></div>
-    <div class="controls">
-      <button id="prev-btn" class="nav-btn">← Previous</button>
-      <span id="counter">1 / 1</span>
-      <button id="next-btn" class="nav-btn">Next →</button>
-      <button id="bookmark-btn" class="ghost">☆ Bookmark</button>
-      <button id="done-btn" class="ghost">✓ Mark complete</button>
-      <button id="summary-btn" class="ghost">☰ Slide map</button>
-      <div class="spacer"></div>
-      
-      <a href="session-02.html" class="ghost" style="text-decoration:none">Next session ▶</a>
-    </div>
+    <div class="lesson-nav" id="lesson-nav"></div>
   </main>
 </div>
 
-<div id="search-panel"><div id="search-results" role="dialog" aria-label="Search slides">
-  <input type="text" id="search-box" placeholder="Search this session… (press / to open, Esc to close)" style="width:100%;margin-bottom:.6rem">
+<div id="search-panel"><div id="search-results" role="dialog" aria-label="Search lessons">
+  <input type="text" id="search-box" placeholder="Search this module's lessons… (press / to open, Esc to close)" style="width:100%;margin-bottom:.6rem">
   <div id="search-results-list"></div>
 </div></div>
 <div id="toast" role="status"></div>
 
-<footer class="site">Unit 35: Systems Analysis &amp; Design  Pearson BTEC HND Computing (Level 5) · Session 1 of 12 · 3 hours · Criteria: Foundational · Use ← → to navigate, / to search, click ☰ for the session map.</footer>
+<footer class="site">Systems Analysis &amp; Design — a step-by-step course · Module 1 of 12 · Your progress and answers save automatically in this browser.</footer>
 
 <script>
-var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design Matters', slides: [{"id": "1.0", "h": 0, "kicker": "Session overview", "title": "Session 1: Project Launch", "body": "<p>This session sets up the entire semester. You will pick a real business scenario and carry it, decision by decision, all the way to a signed-off design in Session 11.</p>\n   <h3>Hour 1</h3><ul><li>Why organisations are forced to change their systems</li><li>The cost of skipping analysis and design</li></ul>\n   <h3>Hour 2</h3><ul><li>Choosing your project scenario</li><li>Roles in a systems project</li></ul>\n   <h3>Hour 3</h3><ul><li>The 12-session roadmap and portfolio</li><li>Elevator pitch activity</li></ul>", "terms": ["Systems analysis", "Systems design", "Business analyst"], "crit": []}, {"id": "1.1", "h": 1, "kicker": "The changing digital landscape", "title": "Why Organisations Are Forced to Change Systems", "body": "<p>Every organisation eventually reaches a point where its existing information system can no longer support the business. Common pressure points include:</p>\n   <ul><li><strong>Growth</strong>  spreadsheets and manual processes stop scaling once transaction volume rises.</li>\n   <li><strong>Competition</strong>  rivals offer faster, more convenient digital services.</li>\n   <li><strong>Regulation</strong>  new data protection, accessibility or financial reporting rules demand new controls.</li>\n   <li><strong>Technology obsolescence</strong>  legacy platforms become unsupported, insecure or expensive to maintain.</li>\n   <li><strong>Customer expectation</strong>  users expect mobile-first, real-time, self-service experiences.</li></ul>\n   <p>A <span class=\"term\">systems analyst</span> is the person who translates these pressures into a clear, justified plan for what should be built.</p>", "terms": ["Legacy system", "Digital transformation"], "crit": [], "think": "Name one system you use daily that clearly could not have coped with today's demand ten years ago. What changed?"}, {"id": "1.2", "h": 1, "kicker": "The cost of getting it wrong", "title": "What Happens When Analysis and Design Are Skipped", "body": "<p>Large public and private-sector IT programmes have repeatedly shown the same pattern: when requirements are not properly investigated and a system is not carefully designed before being built, the results are late delivery, budget overruns, and systems that do not do what users actually need.</p>\n   <ul><li>Requirements gathered from too few stakeholders lead to systems that solve the wrong problem.</li>\n   <li>Skipping feasibility checks means projects continue long after they should have been stopped.</li>\n   <li>Poor design documentation means developers guess, and guesses are expensive to unwind once code is written.</li></ul>\n   <p>In your own words (not quoting any article), think of a large government or corporate IT project you have heard went badly. We will discuss patterns as a class rather than specific press coverage.</p>", "terms": ["Requirements gathering", "Feasibility study"], "crit": [], "act": {"type": "quiz", "q": "Which of these is the most common root cause of large-scale systems-project failure?", "opts": ["The programming language chosen", "Skipping proper investigation and stakeholder engagement before building", "Using too many diagrams", "The project being too well documented"], "correct": 1, "fb_ok": "Correct  under-investigation is the most consistent failure pattern across large IT programmes.", "fb_no": "Not quite  the strongest pattern across failed programmes is inadequate investigation and stakeholder engagement early on."}}, {"id": "1.3", "h": 1, "kicker": "The semester spine", "title": "One Project, Twelve Sessions", "body": "<p>Rather than separate topics in isolation, this module follows the real life of a single project:</p>\n   <ol><li>Make the business case (Sessions 2–3)</li><li>Investigate the current situation (Session 4)</li>\n   <li>Learn and compare methodologies (Sessions 5–7)</li><li>Analyse requirements in depth (Session 8)</li>\n   <li>Select and justify a methodology (Session 9)</li><li>Design the system and sign it off (Sessions 10–11)</li>\n   <li>Showcase and consolidate the portfolio (Session 12)</li></ol>\n   <p>Every session produces a piece of evidence that becomes part of your final portfolio  nothing is thrown away.</p>", "terms": ["Portfolio", "Logbook"], "crit": []}, {"id": "1.4", "h": 2, "kicker": "Choosing your scenario", "title": "Business Scenario Briefs", "body": "<p>Choose one scenario (or bring your own, if agreed with your tutor) to carry through the whole semester:</p>\n   <table><tr><th>Scenario</th><th>Core problem</th><th>Likely application type</th></tr>\n   <tr><td>Retail chain</td><td>No real-time visibility of stock across branches</td><td>Database / Web</td></tr>\n   <tr><td>Community clinic</td><td>Paper-based appointment booking causes no-shows and overbooking</td><td>Web / Mobile</td></tr>\n   <tr><td>College</td><td>Student records scattered across spreadsheets and email</td><td>Web (portal)</td></tr>\n   <tr><td>Logistics firm</td><td>Customers cannot track deliveries in real time</td><td>Mobile / Web</td></tr>\n   <tr><td>Gym</td><td>Manual membership renewals and no class-booking system</td><td>Mobile</td></tr></table>", "terms": ["Application type", "Stakeholder"], "crit": [], "act": {"type": "select", "prompt": "Select the scenario you will carry through the semester (you can note a variation in your logbook).", "opts": [{"label": "Retail chain", "desc": "Multi-branch stock visibility problem."}, {"label": "Community clinic", "desc": "Appointment booking and no-show reduction."}, {"label": "College records portal", "desc": "Consolidating scattered student data."}, {"label": "Logistics tracking", "desc": "Real-time delivery visibility for customers."}]}}, {"id": "1.5", "h": 2, "kicker": "Application type matters", "title": "Database, Web, Game or Mobile?", "body": "<p>Your choice of <span class=\"term\">application type</span> now will shape the design tools you use later in Session 10, so decide deliberately:</p>\n   <ul><li><strong>Database application</strong>  the core challenge is structured data (e.g. stock, patient records). Later you will use ER diagrams and normalisation.</li>\n   <li><strong>Web application</strong>  the core challenge is a browser-based user journey. Later you will use wireframes and site maps.</li>\n   <li><strong>Mobile application</strong>  the core challenge is a small-screen, on-the-go experience. Later you will use navigation-flow wireframes.</li>\n   <li><strong>Game</strong>  the core challenge is interactive state and rules. Later you will use state diagrams and mechanics documentation.</li></ul>", "terms": ["ER diagram", "Wireframe", "State diagram"], "crit": [], "think": "Which application type does your scenario point towards, and is there a second type that could also work?"}, {"id": "1.6", "h": 2, "kicker": "Who does what", "title": "Roles: Business Analyst, Systems Analyst, Designer, Developer", "body": "<p>These roles often overlap in small teams, but each has a distinct focus:</p>\n   <ul><li><strong>Business analyst</strong>  investigates the business problem and builds the case for change.</li>\n   <li><strong>Systems analyst</strong>  investigates the current system, gathers requirements, and chooses/justifies the methodology.</li>\n   <li><strong>Designer</strong>  turns requirements into diagrams, wireframes and specifications.</li>\n   <li><strong>Developer</strong>  builds the system from the signed-off design.</li></ul>\n   <p>Across this module, you will personally play all four roles for your own project.</p>", "terms": ["Business analyst", "Systems analyst"], "crit": []}, {"id": "1.7", "h": 3, "kicker": "The roadmap", "title": "Where Every Assessment Criterion Gets Produced", "body": "<table><tr><th>Criterion</th><th>Produced in</th></tr>\n   <tr><td>P2 / M2</td><td>Sessions 2–3 (business case &amp; feasibility)</td></tr>\n   <tr><td>P1 / M1 / D1</td><td>Sessions 5–7, finalised in Session 11</td></tr>\n   <tr><td>P3 / M3 / D2</td><td>Sessions 4, 8–9</td></tr>\n   <tr><td>P4 / M4</td><td>Sessions 10–11</td></tr></table>\n   <p>Keep every artefact you produce  feasibility notes, comparison tables, requirement lists, diagrams  in one running portfolio folder from today.</p>", "terms": ["Assessment criteria", "Pass/Merit/Distinction"], "crit": []}, {"id": "1.8", "h": 3, "kicker": "Portfolio setup", "title": "Building Your Logbook", "body": "<p>Create a single folder (physical or digital) with a section for each session. After every session, add:</p>\n   <ul><li>What you produced this session</li><li>Which criterion it evidences</li><li>Open questions to resolve before next session</li></ul>\n   <p>This becomes the raw material you assemble into your final submission in Session 12  starting the habit now saves a stressful rebuild later.</p>", "terms": ["Portfolio"], "crit": [], "act": {"type": "checklist", "items": ["Created a portfolio folder with 12 session sections", "Named my chosen business scenario", "Named my chosen application type", "Noted today's date as the project start"]}}, {"id": "1.9", "h": 3, "kicker": "Activity", "title": "Draft Your Elevator Pitch", "body": "<p>An elevator pitch sells your project in under 30 seconds. Use the template:</p>\n   <blockquote style=\"border-left:3px solid var(--gold); padding-left:1rem; color:var(--ink)\">\"For <em>[target audience]</em> who need <em>[solution]</em>, our <em>[system name]</em> provides <em>[key benefit]</em> because unlike <em>[current approach]</em>, we <em>[differentiator]</em>.\"</blockquote>\n   <p><strong>Example:</strong> \"For small retailers struggling with inventory, our StockWise system provides real-time tracking because unlike spreadsheets, it automatically alerts when stock runs low.\"</p>", "terms": ["Elevator pitch", "Value proposition"], "crit": [], "think": "What makes your system unique compared to how the business currently manages the problem?", "act": {"type": "fillin", "prompt": "Draft your own elevator pitch using the template above.", "ph": "For ... who need ... our ... provides ... because unlike ... we ..."}}, {"id": "1.10", "h": 3, "kicker": "Bridge to Session 2", "title": "From Idea to Proof: The Business Case", "body": "<p>You now have an owned project and a map of the semester. But choosing a project is not the same as proving it deserves to be built. Before any design work begins, an organisation must ask: is this project desirable, viable and feasible? That question is where Session 2 begins.</p>", "terms": [], "crit": [], "notes": "Recap the scenario choices made across the room; flag any duplicate scenarios so peer-review pairs in later sessions have variety."}] };
+var MODULE_COUNTS = {"1": 12, "2": 12, "3": 10, "4": 11, "5": 10, "6": 12, "7": 10, "8": 9, "9": 10, "10": 11, "11": 10, "12": 11};
+var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design Matters', slides: [{"id": "1.0", "h": 0, "kicker": "Start here", "title": "Project Launch", "body": "<p>This session sets up the entire semester. You will pick a real business scenario and carry it, decision by decision, all the way to a signed-off design in Session 11.</p>\n   <p>This module covers:</p><ul><li>Why organisations are forced to change their systems</li><li>The cost of skipping analysis and design</li><li>Choosing your project scenario</li><li>Roles in a systems project</li><li>The 12-session roadmap and portfolio</li><li>Elevator pitch activity</li></ul>", "terms": ["Systems analysis", "Systems design", "Business analyst"], "crit": []}, {"id": "1.1", "h": 1, "kicker": "The changing digital landscape", "title": "Why Organisations Are Forced to Change Systems", "body": "<p>Every organisation eventually reaches a point where its existing information system can no longer support the business. Common pressure points include:</p>\n   <ul><li><strong>Growth</strong> — spreadsheets and manual processes stop scaling once transaction volume rises.</li>\n   <li><strong>Competition</strong> — rivals offer faster, more convenient digital services.</li>\n   <li><strong>Regulation</strong> — new data protection, accessibility or financial reporting rules demand new controls.</li>\n   <li><strong>Technology obsolescence</strong> — legacy platforms become unsupported, insecure or expensive to maintain.</li>\n   <li><strong>Customer expectation</strong> — users expect mobile-first, real-time, self-service experiences.</li></ul>\n   <p>A <span class=\"term\">systems analyst</span> is the person who translates these pressures into a clear, justified plan for what should be built.</p>", "terms": ["Legacy system", "Digital transformation"], "crit": [], "think": "Name one system you use daily that clearly could not have coped with today's demand ten years ago. What changed?"}, {"id": "1.2", "h": 1, "kicker": "The cost of getting it wrong", "title": "What Happens When Analysis and Design Are Skipped", "body": "<p>Large public and private-sector IT programmes have repeatedly shown the same pattern: when requirements are not properly investigated and a system is not carefully designed before being built, the results are late delivery, budget overruns, and systems that do not do what users actually need.</p>\n   <ul><li>Requirements gathered from too few stakeholders lead to systems that solve the wrong problem.</li>\n   <li>Skipping feasibility checks means projects continue long after they should have been stopped.</li>\n   <li>Poor design documentation means developers guess, and guesses are expensive to unwind once code is written.</li></ul>\n   <p>In your own words (not quoting any article), think of a large government or corporate IT project you have heard went badly. We will discuss patterns as a class rather than specific press coverage.</p>", "terms": ["Requirements gathering", "Feasibility study"], "crit": [], "act": {"type": "quiz", "q": "Which of these is the most common root cause of large-scale systems-project failure?", "opts": ["The programming language chosen", "Skipping proper investigation and stakeholder engagement before building", "Using too many diagrams", "The project being too well documented"], "correct": 1, "fb_ok": "Correct — under-investigation is the most consistent failure pattern across large IT programmes.", "fb_no": "Not quite — the strongest pattern across failed programmes is inadequate investigation and stakeholder engagement early on."}}, {"id": "1.3", "h": 1, "kicker": "The semester spine", "title": "One Project, Twelve Sessions", "body": "<p>Rather than separate topics in isolation, this module follows the real life of a single project:</p>\n   <ol><li>Make the business case (Sessions 2–3)</li><li>Investigate the current situation (Session 4)</li>\n   <li>Learn and compare methodologies (Sessions 5–7)</li><li>Analyse requirements in depth (Session 8)</li>\n   <li>Select and justify a methodology (Session 9)</li><li>Design the system and sign it off (Sessions 10–11)</li>\n   <li>Showcase and consolidate the portfolio (Session 12)</li></ol>\n   <p>Every session produces a piece of evidence that becomes part of your final portfolio — nothing is thrown away.</p>", "terms": ["Portfolio", "Logbook"], "crit": []}, {"id": "1.4", "h": 2, "kicker": "Choosing your scenario", "title": "Business Scenario Briefs", "body": "<p>Choose one scenario (or bring your own, if agreed with your tutor) to carry through the whole semester:</p>\n   <table><tr><th>Scenario</th><th>Core problem</th><th>Likely application type</th></tr>\n   <tr><td>Retail chain</td><td>No real-time visibility of stock across branches</td><td>Database / Web</td></tr>\n   <tr><td>Community clinic</td><td>Paper-based appointment booking causes no-shows and overbooking</td><td>Web / Mobile</td></tr>\n   <tr><td>College</td><td>Student records scattered across spreadsheets and email</td><td>Web (portal)</td></tr>\n   <tr><td>Logistics firm</td><td>Customers cannot track deliveries in real time</td><td>Mobile / Web</td></tr>\n   <tr><td>Gym</td><td>Manual membership renewals and no class-booking system</td><td>Mobile</td></tr></table>", "terms": ["Application type", "Stakeholder"], "crit": [], "act": {"type": "select", "prompt": "Select the scenario you will carry through the semester (you can note a variation in your logbook).", "opts": [{"label": "Retail chain", "desc": "Multi-branch stock visibility problem."}, {"label": "Community clinic", "desc": "Appointment booking and no-show reduction."}, {"label": "College records portal", "desc": "Consolidating scattered student data."}, {"label": "Logistics tracking", "desc": "Real-time delivery visibility for customers."}]}}, {"id": "1.5", "h": 2, "kicker": "Application type matters", "title": "Database, Web, Game or Mobile?", "body": "<p>Your choice of <span class=\"term\">application type</span> now will shape the design tools you use later in Session 10, so decide deliberately:</p>\n   <ul><li><strong>Database application</strong> — the core challenge is structured data (e.g. stock, patient records). Later you will use ER diagrams and normalisation.</li>\n   <li><strong>Web application</strong> — the core challenge is a browser-based user journey. Later you will use wireframes and site maps.</li>\n   <li><strong>Mobile application</strong> — the core challenge is a small-screen, on-the-go experience. Later you will use navigation-flow wireframes.</li>\n   <li><strong>Game</strong> — the core challenge is interactive state and rules. Later you will use state diagrams and mechanics documentation.</li></ul>", "terms": ["ER diagram", "Wireframe", "State diagram"], "crit": [], "think": "Which application type does your scenario point towards, and is there a second type that could also work?"}, {"id": "1.6", "h": 2, "kicker": "Who does what", "title": "Roles: Business Analyst, Systems Analyst, Designer, Developer", "body": "<p>These roles often overlap in small teams, but each has a distinct focus:</p>\n   <ul><li><strong>Business analyst</strong> — investigates the business problem and builds the case for change.</li>\n   <li><strong>Systems analyst</strong> — investigates the current system, gathers requirements, and chooses/justifies the methodology.</li>\n   <li><strong>Designer</strong> — turns requirements into diagrams, wireframes and specifications.</li>\n   <li><strong>Developer</strong> — builds the system from the signed-off design.</li></ul>\n   <p>Across this module, you will personally play all four roles for your own project.</p>", "terms": ["Business analyst", "Systems analyst"], "crit": []}, {"id": "1.7", "h": 3, "kicker": "The roadmap", "title": "Where Every Assessment Criterion Gets Produced", "body": "<table><tr><th>Criterion</th><th>Produced in</th></tr>\n   <tr><td>P2 / M2</td><td>Sessions 2–3 (business case &amp; feasibility)</td></tr>\n   <tr><td>P1 / M1 / D1</td><td>Sessions 5–7, finalised in Session 11</td></tr>\n   <tr><td>P3 / M3 / D2</td><td>Sessions 4, 8–9</td></tr>\n   <tr><td>P4 / M4</td><td>Sessions 10–11</td></tr></table>\n   <p>Keep every artefact you produce — feasibility notes, comparison tables, requirement lists, diagrams — in one running portfolio folder from today.</p>", "terms": ["Assessment criteria", "Pass/Merit/Distinction"], "crit": []}, {"id": "1.8", "h": 3, "kicker": "Portfolio setup", "title": "Building Your Logbook", "body": "<p>Create a single folder (physical or digital) with a section for each session. After every session, add:</p>\n   <ul><li>What you produced this session</li><li>Which criterion it evidences</li><li>Open questions to resolve before next session</li></ul>\n   <p>This becomes the raw material you assemble into your final submission in Session 12 — starting the habit now saves a stressful rebuild later.</p>", "terms": ["Portfolio"], "crit": [], "act": {"type": "checklist", "items": ["Created a portfolio folder with 12 session sections", "Named my chosen business scenario", "Named my chosen application type", "Noted today's date as the project start"]}}, {"id": "1.9", "h": 3, "kicker": "Activity", "title": "Draft Your Elevator Pitch", "body": "<p>An elevator pitch sells your project in under 30 seconds. Use the template:</p>\n   <blockquote style=\"border-left:3px solid var(--gold); padding-left:1rem; color:var(--ink)\">\"For <em>[target audience]</em> who need <em>[solution]</em>, our <em>[system name]</em> provides <em>[key benefit]</em> because unlike <em>[current approach]</em>, we <em>[differentiator]</em>.\"</blockquote>\n   <p><strong>Example:</strong> \"For small retailers struggling with inventory, our StockWise system provides real-time tracking because unlike spreadsheets, it automatically alerts when stock runs low.\"</p>", "terms": ["Elevator pitch", "Value proposition"], "crit": [], "think": "What makes your system unique compared to how the business currently manages the problem?", "act": {"type": "fillin", "prompt": "Draft your own elevator pitch using the template above.", "ph": "For ... who need ... our ... provides ... because unlike ... we ..."}}, {"id": "1.10", "h": 3, "kicker": "Bridge to Session 2", "title": "From Idea to Proof: The Business Case", "body": "<p>You now have an owned project and a map of the semester. But choosing a project is not the same as proving it deserves to be built. Before any design work begins, an organisation must ask: is this project desirable, viable and feasible? That question is where Session 2 begins.</p>", "terms": [], "crit": [], "notes": "Recap the scenario choices made across the room; flag any duplicate scenarios so peer-review pairs in later sessions have variety."}, {"id": "1.11", "h": 3, "kicker": "Knowledge check", "title": "Test What You Have Learned", "body": "<p>Before moving to the next module, answer these questions about <strong>Project Launch: Why Systems Analysis &amp; Design Matters</strong>. You can retake this check any time — your best attempt is saved automatically.</p>", "terms": [], "crit": [], "act": {"type": "quiz_set", "questions": [{"q": "What is the most common root cause of large-scale systems-project failure?", "opts": ["Choosing the wrong programming language", "Skipping proper investigation and stakeholder engagement before building", "Using too many diagrams", "Having too much documentation"], "correct": 1, "fb_ok": "Right — under-investigation and weak stakeholder engagement is the most consistent failure pattern.", "fb_no": "Not quite — the strongest pattern across failed programmes is inadequate investigation and stakeholder engagement."}, {"q": "Which application type would you choose for a system whose core challenge is structured, related data such as stock levels and patient records?", "opts": ["Game", "Database", "Mobile app with no backend", "None of these — data does not affect the choice"], "correct": 1, "fb_ok": "Correct — a database application is built around structured, related data.", "fb_no": "Not quite — structured, related data points to a database application."}, {"q": "Which role is primarily responsible for investigating the current system, gathering requirements, and choosing a methodology?", "opts": ["Developer", "Systems analyst", "End user", "Project sponsor"], "correct": 1, "fb_ok": "Correct — that is the systems analyst’s core focus.", "fb_no": "Not quite — that set of responsibilities belongs to the systems analyst."}]}}] };
+window.NEXT_MODULE_HREF='session-02.html';window.NEXT_MODULE_TITLE='Building the Business Case (Part 1): Vision, Goals &amp; Feasibility';
 </script>
 <script>
 (function(){
@@ -235,40 +253,70 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
     var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove('show'); }, 1600);
   }
-
   function escapeHtml(s){ return (s||'').replace(/[&<>]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+
+  function overallProgress(){
+    var totalDone = 0, totalSlides = 0;
+    for (var n=1;n<=12;n++){
+      var raw = localStorage.getItem('u35_'+n);
+      var count = MODULE_COUNTS[n] || 0;
+      totalSlides += count;
+      if (raw){
+        try{
+          var st = JSON.parse(raw);
+          totalDone += Object.keys(st.done||{}).filter(function(k){return st.done[k];}).length;
+        }catch(e){}
+      }
+    }
+    return totalSlides ? Math.round((totalDone/totalSlides)*100) : 0;
+  }
+  function paintProgressPill(){
+    var pct = overallProgress();
+    var ring = document.getElementById('progress-ring');
+    var lbl = document.getElementById('progress-label');
+    if (ring) ring.style.setProperty('--pct', pct);
+    if (lbl) lbl.textContent = pct + '% complete';
+  }
 
   function buildTOC(){
     var toc = document.getElementById('toc-list'); toc.innerHTML='';
-    var lastHour = null;
+    var lastPart = null;
+    var partNames = {0:'Start here',1:'Part 1',2:'Part 2',3:'Part 3'};
     slides.forEach(function(s, i){
-      if (s.h !== lastHour){
-        var hl = document.createElement('div'); hl.className='hour-label';
-        hl.textContent = s.h ? ('Hour ' + s.h) : 'Overview';
-        toc.appendChild(hl); lastHour = s.h;
+      if (s.h !== lastPart){
+        var hl = document.createElement('div'); hl.className='part-label';
+        hl.textContent = partNames[s.h] !== undefined ? partNames[s.h] : ('Part ' + s.h);
+        toc.appendChild(hl); lastPart = s.h;
       }
       var b = document.createElement('button');
-      b.className = 'toc-item' + (state.done[i] ? ' done':'') + (state.bookmarks[i] ? ' bookmarked':'');
-      b.textContent = s.id + '  ' + s.title;
+      b.className = 'toc-item' + (state.done[i] ? ' done':'');
+      b.innerHTML = '<span class="dot"></span><span>' + escapeHtml(s.title) + '</span>' + (state.bookmarks[i] ? '<span class="bm">★</span>' : '');
       b.dataset.i = i;
       b.addEventListener('click', function(){ goTo(i); });
       toc.appendChild(b);
     });
   }
 
+  function renderQuestion(a, i, qi, q, prefix){
+    var html = '<p class="q-text">' + q.q + '</p><div class="choices">';
+    q.opts.forEach(function(o,oi){ html += '<button class="choice" data-oi="'+oi+'">' + o + '</button>'; });
+    html += '</div><div class="feedback-slot"></div>';
+    return html;
+  }
+
   function renderActivity(a, i){
     if (!a) return '';
-    var html = '<div class="activity" data-idx="'+i+'"><div class="a-label">Activity  ' + a.type.toUpperCase() + '</div>';
+    var labels = {quiz:'Check your understanding', select:'Make a choice', fillin:'Try it yourself',
+      checklist:'Checklist', match:'Match the pairs', calc:'Try the calculator', quiz_set:'Knowledge check'};
+    var html = '<div class="activity" data-idx="'+i+'"><div class="a-label">' + (labels[a.type]||a.type) + '</div>';
     if (a.type === 'quiz'){
-      html += '<p>' + a.q + '</p><div class="choices">';
-      a.opts.forEach(function(o,oi){ html += '<button class="choice" data-oi="'+oi+'">' + o + '</button>'; });
-      html += '</div><div class="feedback-slot"></div>';
+      html += renderQuestion(a, i, 0, a, 'a'+i);
     } else if (a.type === 'select'){
-      html += '<p>' + a.prompt + '</p><div class="choices">';
-      a.opts.forEach(function(o,oi){ html += '<button class="choice" data-oi="'+oi+'"><strong>'+o.label+'</strong>  '+o.desc+'</button>'; });
+      html += '<p class="q-text">' + a.prompt + '</p><div class="choices">';
+      a.opts.forEach(function(o,oi){ html += '<button class="choice" data-oi="'+oi+'"><strong>'+o.label+'</strong> — '+o.desc+'</button>'; });
       html += '</div><div class="feedback-slot"></div>';
     } else if (a.type === 'fillin'){
-      html += '<p>' + a.prompt + '</p><textarea class="fillin" placeholder="' + escapeHtml(a.ph) + '"></textarea><div class="save-note">Autosaves to this browser as you type.</div>';
+      html += '<p class="q-text">' + a.prompt + '</p><textarea class="fillin" placeholder="' + escapeHtml(a.ph) + '"></textarea><div class="save-note">💾 Saved automatically in this browser as you type</div>';
     } else if (a.type === 'checklist'){
       html += '<div class="checklist">';
       a.items.forEach(function(it,ii){ html += '<label><input type="checkbox" data-ii="'+ii+'"> <span>'+it+'</span></label>'; });
@@ -279,41 +327,60 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
       html += '<div class="calc-row">' +
         '<label>' + a.label1 + '<input type="number" class="c1" placeholder="e.g. 12000"></label>' +
         '<label>' + a.label2 + '<input type="number" class="c2" placeholder="e.g. 800"></label>' +
-        '<button class="ghost calc-run">Calculate</button></div>' +
+        '<button class="icon-btn calc-run" style="align-self:flex-end">Calculate</button></div>' +
         '<div class="calc-out">Enter figures above to see the result.</div>' +
         '<div class="save-note">' + (a.note||'') + '</div>';
+    } else if (a.type === 'quiz_set'){
+      html += '<div class="qset-progress">' + a.questions.length + ' quick questions — answer each to check your understanding of this lesson.</div>';
+      a.questions.forEach(function(q, qi){
+        html += '<div class="qset-item" data-qi="'+qi+'">' + renderQuestion(a, i, qi, q, 'a'+i) + '</div>';
+      });
     }
     html += '</div>';
     return html;
   }
 
+  function wireOneQuestion(root, container, q, key, isSelect){
+    var btns = container.querySelectorAll('.choice');
+    var slot = container.querySelector('.feedback-slot');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(x){ x.disabled = true; });
+        var oi = +b.dataset.oi;
+        if (!isSelect){
+          if (oi === q.correct){ b.classList.add('correct'); slot.innerHTML = '<div class="feedback ok">✓ '+q.fb_ok+'</div>'; }
+          else { b.classList.add('wrong'); btns[q.correct].classList.add('correct'); slot.innerHTML = '<div class="feedback no">✗ '+q.fb_no+'</div>'; }
+        } else {
+          b.classList.add('correct'); slot.innerHTML = '<div class="feedback ok">✓ Saved — logged as your choice for this lesson.</div>';
+        }
+        state.answers[key] = oi; save();
+      });
+    });
+    if (state.answers[key] !== undefined){
+      var chosen = btns[state.answers[key]];
+      if (chosen){
+        btns.forEach(function(x){x.disabled=true;});
+        if (!isSelect){ if(state.answers[key]===q.correct){chosen.classList.add('correct');} else {chosen.classList.add('wrong'); btns[q.correct].classList.add('correct');} }
+        else { chosen.classList.add('correct'); }
+      }
+    }
+  }
+
   function wireActivity(a, i, root){
     if (!a) return;
     var key = 'a' + i;
-    if (a.type === 'quiz' || a.type === 'select'){
-      var btns = root.querySelectorAll('.choice');
-      var slot = root.querySelector('.feedback-slot');
-      btns.forEach(function(b){
-        b.addEventListener('click', function(){
-          btns.forEach(function(x){ x.disabled = true; });
-          var oi = +b.dataset.oi;
-          if (a.type === 'quiz'){
-            if (oi === a.correct){ b.classList.add('correct'); slot.innerHTML = '<div class="feedback ok">'+a.fb_ok+'</div>'; state.done[i]=true; }
-            else { b.classList.add('wrong'); btns[a.correct].classList.add('correct'); slot.innerHTML = '<div class="feedback no">'+a.fb_no+'</div>'; }
-          } else {
-            b.classList.add('correct'); slot.innerHTML = '<div class="feedback ok">Saved  logged as your reasoning for this slide.</div>'; state.done[i]=true;
-          }
-          state.answers[key] = oi; save();
-        });
-      });
-      if (state.answers[key] !== undefined){
-        var chosen = btns[state.answers[key]];
-        if (chosen){ btns.forEach(function(x){x.disabled=true;}); if(a.type==='quiz'){ if(state.answers[key]===a.correct){chosen.classList.add('correct');} else {chosen.classList.add('wrong'); btns[a.correct].classList.add('correct');} } else { chosen.classList.add('correct'); } }
-      }
+    if (a.type === 'quiz'){
+      wireOneQuestion(root, root, a, key, false);
+      if (state.answers[key] !== undefined) state.done[i] = true;
+      root.querySelectorAll('.choice').forEach(function(b){ b.addEventListener('click', function(){ state.done[i]=true; save(); buildTOC(); }); });
+    } else if (a.type === 'select'){
+      wireOneQuestion(root, root, a, key, true);
+      if (state.answers[key] !== undefined) state.done[i] = true;
+      root.querySelectorAll('.choice').forEach(function(b){ b.addEventListener('click', function(){ state.done[i]=true; save(); buildTOC(); }); });
     } else if (a.type === 'fillin'){
       var ta = root.querySelector('textarea');
       ta.value = state.answers[key] || '';
-      ta.addEventListener('input', function(){ state.answers[key] = ta.value; state.done[i] = ta.value.trim().length>0; save(); });
+      ta.addEventListener('input', function(){ state.answers[key] = ta.value; state.done[i] = ta.value.trim().length>0; save(); buildTOC(); });
     } else if (a.type === 'checklist'){
       var boxes = root.querySelectorAll('input[type=checkbox]');
       var saved = state.answers[key] || {};
@@ -321,7 +388,7 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
         cb.addEventListener('change', function(){
           saved[cb.dataset.ii] = cb.checked; state.answers[key] = saved;
           state.done[i] = boxes.length>0 && Array.from(boxes).every(function(x){return x.checked;});
-          save();
+          save(); buildTOC();
         });
       });
     } else if (a.type === 'match'){
@@ -343,9 +410,9 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
           d.addEventListener('click', function(){
             if(matched[p.pi] || selL===null) return;
             var slot = root.querySelector('.feedback-slot');
-            if (selL === p.pi){ matched[p.pi]=true; selL=null; slot.innerHTML='<div class="feedback ok">Correct match.</div>'; }
-            else { slot.innerHTML='<div class="feedback no">Not quite  try again.</div>'; selL=null; }
-            if (Object.keys(matched).length === pairs.length){ state.done[i]=true; save(); slot.innerHTML='<div class="feedback ok">All matched  nice work.</div>'; }
+            if (selL === p.pi){ matched[p.pi]=true; selL=null; slot.innerHTML='<div class="feedback ok">✓ Correct match.</div>'; }
+            else { slot.innerHTML='<div class="feedback no">✗ Not quite — try again.</div>'; selL=null; }
+            if (Object.keys(matched).length === pairs.length){ state.done[i]=true; save(); buildTOC(); slot.innerHTML='<div class="feedback ok">✓ All matched — nice work.</div>'; }
             draw();
           });
           rcol.appendChild(d);
@@ -360,8 +427,23 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
         if (c2 <= 0){ out.textContent = 'Add a positive monthly figure to calculate payback.'; return; }
         var months = (c1/c2);
         out.textContent = 'Estimated payback period: ' + months.toFixed(1) + ' months (' + (months/12).toFixed(1) + ' years) at this rate.';
-        state.done[i]=true; state.answers[key]={c1:c1,c2:c2}; save();
+        state.done[i]=true; state.answers[key]={c1:c1,c2:c2}; save(); buildTOC();
       });
+    } else if (a.type === 'quiz_set'){
+      var items = root.querySelectorAll('.qset-item');
+      items.forEach(function(item){
+        var qi = +item.dataset.qi;
+        var q = a.questions[qi];
+        var qkey = key + '_q' + qi;
+        wireOneQuestion(root, item, q, qkey, false);
+        item.querySelectorAll('.choice').forEach(function(b){
+          b.addEventListener('click', function(){
+            var allAnswered = a.questions.every(function(qq,qqi){ return state.answers[key+'_q'+qqi] !== undefined; });
+            if (allAnswered){ state.done[i]=true; save(); buildTOC(); }
+          });
+        });
+      });
+      if (a.questions.every(function(qq,qqi){ return state.answers[key+'_q'+qqi] !== undefined; })) state.done[i] = true;
     }
   }
 
@@ -369,81 +451,61 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
     var s = slides[idx];
     var c = document.getElementById('slide-container');
     var critHtml = (s.crit||[]).map(function(x){return '<span class="crit">'+x+'</span>';}).join('');
-    var termsHtml = (s.terms&&s.terms.length) ? '<div class="terms-row">' + s.terms.map(function(t){return '<span class="chip">'+t+'</span>';}).join('') + '</div>' : '';
-    var thinkHtml = s.think ? '<div class="think-box"><div class="label">Think about this</div><div>'+s.think+'</div></div>' : '';
+    var termsHtml = (s.terms&&s.terms.length) ? '<div class="terms-row"><span class="lbl">Key terms</span>' + s.terms.map(function(t){return '<span class="chip">'+t+'</span>';}).join('') + '</div>' : '';
+    var thinkHtml = s.think ? '<div class="think-box"><div class="label">💭 Reflect</div><div class="body">'+s.think+'</div></div>' : '';
     var actHtml = renderActivity(s.act, idx);
-    var notesHtml = s.notes ? '<details class="notes"><summary>Lecturer notes</summary><div class="n-body">'+s.notes+'</div></details>' : '';
+    var notesHtml = s.notes ? '<details class="notes"><summary>Tutor guidance for this lesson</summary><div class="n-body">'+s.notes+'</div></details>' : '';
     c.innerHTML =
-      '<div class="slide" role="region" aria-label="Slide '+s.id+'">' +
-        '<div class="slide-kicker"><span class="sid">'+s.id+'</span><span>'+ (s.kicker||'') +'</span>' + critHtml + '</div>' +
+      '<div class="slide" role="region" aria-label="Lesson '+s.id+'">' +
+        '<div class="lesson-toolbar"><span class="sid">'+s.id+'</span><span class="kicker">'+ (s.kicker||'') +'</span>' + critHtml +
+          '<div class="spacer"></div>' +
+          '<button class="icon-btn" id="bookmark-btn">☆ Save</button>' +
+          '<button class="icon-btn" id="done-btn">✓ Mark done</button>' +
+        '</div>' +
         '<h1 class="slide-title">'+s.title+'</h1>' +
         '<div class="slide-body">'+s.body+'</div>' +
         termsHtml + thinkHtml + actHtml + notesHtml +
       '</div>';
     wireActivity(s.act, idx, c);
-    document.getElementById('counter').textContent = (idx+1) + ' / ' + slides.length;
-    document.getElementById('prev-btn').disabled = idx===0;
-    document.getElementById('next-btn').disabled = idx===slides.length-1;
-    document.getElementById('bookmark-btn').textContent = state.bookmarks[idx] ? '★ Bookmarked' : '☆ Bookmark';
+
+    var prevS = slides[idx-1], nextS = slides[idx+1];
+    var navHtml = '';
+    navHtml += prevS ? ('<a href="#" id="lesson-prev"><span class="dir">◀ Previous</span><span class="lbl">'+prevS.title+'</span></a>') : '<span></span>';
+    if (nextS){ navHtml += '<a href="#" id="lesson-next" class="next"><span class="dir">Next ▶</span><span class="lbl">'+nextS.title+'</span></a>'; }
+    else if (window.NEXT_MODULE_HREF){ navHtml += '<a href="'+window.NEXT_MODULE_HREF+'" class="next"><span class="dir">Next module ▶</span><span class="lbl">'+window.NEXT_MODULE_TITLE+'</span></a>'; }
+    else { navHtml += '<a href="index.html" class="next"><span class="dir">▶</span><span class="lbl">Back to course home</span></a>'; }
+    document.getElementById('lesson-nav').innerHTML = navHtml;
+    var pb = document.getElementById('lesson-prev'); if (pb) pb.addEventListener('click', function(e){ e.preventDefault(); goTo(idx-1); });
+    var nb = document.getElementById('lesson-next'); if (nb) nb.addEventListener('click', function(e){ e.preventDefault(); goTo(idx+1); });
+
+    document.getElementById('bookmark-btn').className = 'icon-btn' + (state.bookmarks[idx] ? ' on' : '');
+    document.getElementById('bookmark-btn').textContent = state.bookmarks[idx] ? '★ Saved' : '☆ Save';
+    document.getElementById('done-btn').className = 'icon-btn' + (state.done[idx] ? ' on' : '');
+    document.getElementById('done-btn').textContent = state.done[idx] ? '✓ Done' : '✓ Mark done';
     document.getElementById('progress-bar').style.width = (((idx+1)/slides.length)*100) + '%';
+    document.getElementById('crumb-lesson').textContent = s.title;
     document.querySelectorAll('.toc-item').forEach(function(b){
       b.classList.toggle('active', +b.dataset.i === idx);
     });
     state.last = idx; save();
     c.scrollTop = 0;
+    paintProgressPill();
   }
 
-  function goTo(i){ if(i<0||i>=slides.length) return; idx=i; render(); if(window.innerWidth<=880){ document.getElementById('toc').classList.add('collapsed'); } }
+  function goTo(i){ if(i<0||i>=slides.length) return; idx=i; render(); if(window.innerWidth<=900){ document.getElementById('toc').classList.add('collapsed'); } window.scrollTo(0,0); }
 
-  document.getElementById('prev-btn').addEventListener('click', function(){ goTo(idx-1); });
-  document.getElementById('next-btn').addEventListener('click', function(){ goTo(idx+1); });
   document.getElementById('toc-toggle').addEventListener('click', function(){ document.getElementById('toc').classList.toggle('collapsed'); });
-  document.getElementById('bookmark-btn').addEventListener('click', function(){
-    state.bookmarks[idx] = !state.bookmarks[idx]; save(); render(); buildTOC();
-    toast(state.bookmarks[idx] ? 'Slide bookmarked' : 'Bookmark removed');
-  });
-  document.getElementById('done-btn').addEventListener('click', function(){
-    state.done[idx] = !state.done[idx]; save(); buildTOC(); render();
-  });
-  document.getElementById('notes-toggle').addEventListener('click', function(){
-    document.body.classList.toggle('notes-forced');
-    document.querySelectorAll('details.notes').forEach(function(d){ d.open = !d.open; });
+  document.body.addEventListener('click', function(e){
+    if (e.target && e.target.id === 'bookmark-btn'){ state.bookmarks[idx] = !state.bookmarks[idx]; save(); render(); buildTOC(); toast(state.bookmarks[idx] ? 'Lesson saved' : 'Removed from saved'); }
+    if (e.target && e.target.id === 'done-btn'){ state.done[idx] = !state.done[idx]; save(); buildTOC(); render(); }
   });
   document.getElementById('theme-toggle').addEventListener('click', function(){
     var cur = document.documentElement.getAttribute('data-theme');
-    var next = cur === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next === 'light' ? 'light' : '');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next === 'dark' ? 'dark' : '');
     localStorage.setItem('u35_theme', next);
-    document.getElementById('theme-toggle').textContent = next === 'light' ? '🌙 Dark' : '☀️ Light';
+    document.getElementById('theme-toggle').textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
   });
-  document.getElementById('print-btn').addEventListener('click', function(){ window.print(); });
-  document.getElementById('summary-btn').addEventListener('click', function(){
-    var byHour = {};
-    slides.forEach(function(s){ var h = s.h||0; byHour[h]=byHour[h]||[]; byHour[h].push(s.id+'  '+s.title); });
-    var lines = Object.keys(byHour).sort().map(function(h){ return (h==0?'Overview':'Hour '+h) + ':\n' + byHour[h].join('\n'); }).join('\n\n');
-    alert('Session ' + SESSION.n + '  slide map\n\n' + lines);
-  });
-
-  // timer
-  var timerEl = document.getElementById('timer');
-  var totalSec = 3*3600;
-  var timerKey = KEY + '_timer_start';
-  document.getElementById('timer-start').addEventListener('click', function(){
-    localStorage.setItem(timerKey, Date.now());
-    toast('3-hour session timer started');
-  });
-  document.getElementById('timer-reset').addEventListener('click', function(){
-    localStorage.removeItem(timerKey); timerEl.textContent='3:00:00';
-  });
-  function tickTimer(){
-    var start = localStorage.getItem(timerKey);
-    if (!start){ timerEl.textContent='3:00:00'; return; }
-    var remain = totalSec - Math.floor((Date.now()-start)/1000);
-    if (remain < 0) remain = 0;
-    var h = Math.floor(remain/3600), m = Math.floor((remain%3600)/60), sec = remain%60;
-    timerEl.textContent = h+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
-  }
-  setInterval(tickTimer, 1000); tickTimer();
 
   // search
   var panel = document.getElementById('search-panel');
@@ -455,7 +517,7 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
   function runSearch(){
     var q = document.getElementById('search-box').value.trim().toLowerCase();
     var res = document.getElementById('search-results-list'); res.innerHTML='';
-    if (!q){ res.innerHTML = '<div class="res">Type to search this session\'s slides…</div>'; return; }
+    if (!q){ res.innerHTML = '<div class="res">Type to search this module\u2019s lessons\u2026</div>'; return; }
     var hits = slides.map(function(s,i){ return {s:s,i:i}; }).filter(function(o){
       var hay = (o.s.title+' '+o.s.body+' '+(o.s.terms||[]).join(' ')).toLowerCase();
       return hay.indexOf(q) !== -1;
@@ -477,9 +539,8 @@ var SESSION = { n: 1, title: 'Project Launch: Why Systems Analysis &amp; Design 
     if (e.key === 'Escape') closeSearch();
   });
 
-  // theme restore
   var savedTheme = localStorage.getItem('u35_theme');
-  if (savedTheme === 'light'){ document.documentElement.setAttribute('data-theme','light'); document.getElementById('theme-toggle').textContent='☀️ Light'; }
+  if (savedTheme === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); document.getElementById('theme-toggle').textContent='☀️ Light'; }
 
   buildTOC();
   idx = (state.last!=null && state.last < slides.length) ? state.last : 0;

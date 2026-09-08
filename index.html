@@ -3,274 +3,358 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 35: Systems Analysis &amp; Design  Course Home</title>
+<title>Systems Analysis &amp; Design — a step-by-step course</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#1a1a2e; --navy-deep:#12121f; --blue-dark:#16213e;
-  --gold:#d4a843; --gold-soft:#e9c977; --ink:#ffffff; --ink-dim:#c7cbe0;
-  --line:rgba(212,168,67,0.22);
-  --ok:#2ecc71; --warn:#f39c12; --err:#e74c3c;
-  --radius:14px; --serif:'Fraunces','Georgia',serif; --sans:'Inter',system-ui,sans-serif;
-  --mono:'JetBrains Mono','Consolas',monospace;
+  --navy:#141a2b; --navy-deep:#0d1120; --sidebar:#161c30; --sidebar-hover:#1f2740;
+  --gold:#c8912b; --gold-soft:#e3ac47; --on-gold:#1a1305;
+  --bg:#f5f6fa; --surface:#ffffff; --surface-2:#f0f2f8;
+  --ink:#171b28; --ink-dim:#5b6376; --line:#e3e6ef;
+  --ok:#1c9a55; --ok-bg:#e7f7ee; --warn:#b9720f; --err:#c8392c; --err-bg:#fceeec;
+  --radius:12px; --radius-lg:16px;
+  --serif:'Fraunces','Georgia',serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono','Consolas',monospace;
+  --shadow:0 1px 2px rgba(20,20,40,0.04), 0 8px 24px -12px rgba(20,20,40,0.10);
 }
-[data-theme="light"]{
-  --navy:#f4f2ea; --navy-deep:#ffffff; --blue-dark:#eae6d8;
-  --ink:#1a1a2e; --ink-dim:#3c3c50; --line:rgba(26,26,46,0.15);
+[data-theme="dark"]{
+  --bg:#0d1120; --surface:#141a2b; --surface-2:#1a2138;
+  --ink:#eef0f7; --ink-dim:#a9b0c4; --line:#262e48;
+  --ok-bg:rgba(28,154,85,0.14); --err-bg:rgba(200,57,44,0.14);
+  --shadow:0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0; font-family:var(--sans); background:
-    radial-gradient(1100px 700px at 85% -10%, rgba(212,168,67,0.10), transparent 60%),
-    radial-gradient(900px 600px at -10% 110%, rgba(212,168,67,0.06), transparent 55%),
-    var(--navy);
-  color:var(--ink); min-height:100vh; display:flex; flex-direction:column;
-  transition:background .3s ease,color .3s ease;
+  margin:0; font-family:var(--sans); background:var(--bg); color:var(--ink);
+  min-height:100vh; display:flex; flex-direction:column;
 }
-a{color:var(--gold-soft)}
-.skip-link{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--navy-deep);padding:.6rem 1rem;z-index:999}
-.skip-link:focus{left:1rem;top:1rem}
+a{color:var(--gold)}
+[data-theme="dark"] a{color:var(--gold-soft)}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--on-gold);padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0}
+.skip-link:focus{left:0;top:0}
 
 /* ===== Top bar ===== */
 header.topbar{
-  display:flex; align-items:center; gap:1rem; padding:.7rem 1.2rem;
-  background:linear-gradient(180deg, var(--blue-dark), var(--navy-deep));
-  border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50;
-  flex-wrap:wrap;
+  display:flex; align-items:center; gap:.7rem; padding:.65rem 1.1rem;
+  background:var(--sidebar); border-bottom:1px solid rgba(255,255,255,0.06);
+  position:sticky; top:0; z-index:60; flex-wrap:wrap; color:#e9ebf3;
 }
-.brand{display:flex;align-items:baseline;gap:.5rem;font-family:var(--serif);}
-.brand .unit{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-family:var(--sans);font-weight:600}
-.brand .title{font-size:1.05rem;font-weight:600}
+.brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:#fff}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--on-gold);font-size:.8rem;flex-shrink:0}
+.brand .unit{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#a9b0c4;display:block}
+.brand .title{font-size:.92rem;font-weight:600;display:block}
+.crumb{font-size:.82rem;color:#a9b0c4;display:flex;align-items:center;gap:.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb b{color:#fff;font-weight:600}
 .topbar-spacer{flex:1}
-.topbar button, .topbar select, .topbar input[type=text]{
-  background:rgba(255,255,255,0.05); color:var(--ink); border:1px solid var(--line);
-  border-radius:9px; padding:.45rem .65rem; font-family:var(--sans); font-size:.82rem; cursor:pointer;
+.topbar button, .topbar input[type=text]{
+  background:rgba(255,255,255,0.07); color:#fff; border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px; padding:.42rem .6rem; font-family:var(--sans); font-size:.8rem; cursor:pointer;
 }
-.topbar button:hover{background:rgba(212,168,67,0.18); border-color:var(--gold)}
-.topbar button:focus-visible, a:focus-visible, .card:focus-visible, .choice:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.topbar button:hover{background:rgba(255,255,255,0.13)}
+.topbar button:focus-visible, a:focus-visible, .lesson-link:focus-visible, .choice:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 #search-box{width:150px}
-#timer{font-family:var(--mono); color:var(--gold-soft); font-size:.85rem; min-width:4.2em; text-align:center}
+.progress-pill{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:.35rem .8rem .35rem .5rem;font-size:.74rem;color:#cfd3e3}
+.progress-pill .ring{width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--pct,0)*1%), rgba(255,255,255,0.15) 0);flex-shrink:0}
 
-/* progress bar */
-.progress-wrap{height:5px;width:100%;background:rgba(255,255,255,0.06)}
-.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:0%;transition:width .3s ease}
+/* progress bar (reading progress on lesson pages) */
+.progress-wrap{height:3px;width:100%;background:var(--line)}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:0%;transition:width .25s ease}
 
-/* ===== Layout ===== */
+/* ===== Layout: sidebar + content ===== */
 .layout{display:flex;flex:1;min-height:0}
 nav.toc{
-  width:270px; flex-shrink:0; background:var(--navy-deep); border-right:1px solid var(--line);
-  overflow-y:auto; padding:1rem .6rem; transition:margin-left .25s ease;
+  width:288px; flex-shrink:0; background:var(--sidebar); color:#dfe2ee;
+  overflow-y:auto; padding:1.1rem .7rem 2rem; transition:margin-left .2s ease;
 }
-nav.toc.collapsed{margin-left:-270px}
-nav.toc h2{font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--gold-soft); padding:.4rem .6rem;margin:0}
-nav.toc .hour-group{margin-bottom:.3rem}
-nav.toc .hour-label{font-size:.68rem;color:var(--ink-dim);padding:.3rem .6rem;text-transform:uppercase;letter-spacing:.08em}
+nav.toc.collapsed{margin-left:-288px}
+nav.toc a.back{display:flex;align-items:center;gap:.4rem;color:#a9b0c4;text-decoration:none;font-size:.78rem;padding:.3rem .5rem 1rem;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:.7rem}
+nav.toc a.back:hover{color:#fff}
+nav.toc h2{font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:#8890a8; padding:.3rem .5rem;margin:1rem 0 .2rem}
+nav.toc h2:first-of-type{margin-top:0}
+nav.toc .part-label{font-size:.66rem;color:#7c84a0;padding:.55rem .5rem .3rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 nav.toc button.toc-item{
-  display:block; width:100%; text-align:left; background:none; border:none; color:var(--ink-dim);
-  padding:.4rem .6rem; border-radius:8px; font-size:.83rem; cursor:pointer; border-left:3px solid transparent;
+  display:flex; align-items:center; gap:.5rem; width:100%; text-align:left; background:none; border:none; color:#c3c8db;
+  padding:.42rem .5rem; border-radius:8px; font-size:.83rem; cursor:pointer; border-left:2px solid transparent; line-height:1.3;
 }
-nav.toc button.toc-item:hover{background:rgba(212,168,67,0.10); color:var(--ink)}
-nav.toc button.toc-item.active{border-left-color:var(--gold); color:var(--gold-soft); background:rgba(212,168,67,0.08)}
-nav.toc button.toc-item.done::after{content:" ✓"; color:var(--ok)}
-nav.toc button.toc-item.bookmarked::before{content:"★ "; color:var(--gold)}
+nav.toc button.toc-item .dot{width:5px;height:5px;border-radius:50%;background:#4b5372;flex-shrink:0}
+nav.toc button.toc-item:hover{background:var(--sidebar-hover); color:#fff}
+nav.toc button.toc-item.active{border-left-color:var(--gold); color:#fff; background:var(--sidebar-hover); font-weight:600}
+nav.toc button.toc-item.active .dot{background:var(--gold)}
+nav.toc button.toc-item.done .dot{background:var(--ok)}
+nav.toc button.toc-item .bm{margin-left:auto;color:var(--gold-soft);font-size:.8rem;flex-shrink:0}
 
-main.stage{flex:1; display:flex; flex-direction:column; min-width:0; position:relative}
-#slide-container{flex:1; overflow-y:auto; padding:2.4rem clamp(1rem,5vw,4rem)}
-.slide{max-width:920px; margin:0 auto; animation:rise .35s ease both}
-@keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+main.stage{flex:1; display:flex; flex-direction:column; min-width:0; position:relative; background:var(--bg)}
+#slide-container{flex:1; overflow-y:auto; padding:2rem clamp(1.1rem,5vw,3.4rem) 1rem}
+.slide{max-width:760px; margin:0 auto; animation:rise .3s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.slide{animation:none}}
 
-.slide-kicker{display:flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:.6rem;flex-wrap:wrap}
-.slide-kicker .sid{font-family:var(--mono); background:rgba(212,168,67,0.14); border:1px solid var(--line); padding:.12rem .5rem; border-radius:20px}
-.slide-kicker .crit{background:rgba(46,204,113,0.14); color:var(--ok); border:1px solid rgba(46,204,113,0.35); padding:.1rem .5rem; border-radius:20px; font-family:var(--mono)}
-h1.slide-title{font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3vw,2.15rem); margin:0 0 1.1rem; line-height:1.2}
-.slide-body{font-size:1.02rem; line-height:1.65; color:var(--ink-dim)}
-.slide-body h3{color:var(--ink); font-family:var(--serif); font-weight:600; font-size:1.12rem; margin:1.3rem 0 .5rem}
-.slide-body ul,.slide-body ol{padding-left:1.3rem}
-.slide-body li{margin-bottom:.45rem}
+.lesson-toolbar{display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem;flex-wrap:wrap}
+.lesson-toolbar .sid{font-family:var(--mono); font-size:.72rem; color:var(--ink-dim); background:var(--surface-2); border:1px solid var(--line); padding:.15rem .55rem; border-radius:20px}
+.lesson-toolbar .kicker{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.lesson-toolbar .crit{background:var(--ok-bg); color:var(--ok); border:1px solid rgba(28,154,85,0.3); padding:.1rem .5rem; border-radius:20px; font-family:var(--mono); font-size:.68rem}
+.lesson-toolbar .spacer{flex:1}
+.lesson-toolbar .icon-btn{background:var(--surface); border:1px solid var(--line); color:var(--ink-dim); border-radius:8px; padding:.35rem .6rem; font-size:.8rem; cursor:pointer}
+.lesson-toolbar .icon-btn:hover{border-color:var(--gold); color:var(--ink)}
+.lesson-toolbar .icon-btn.on{color:var(--gold); border-color:var(--gold); background:var(--ok-bg)}
+
+h1.slide-title{font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,3vw,2.05rem); margin:0 0 1.15rem; line-height:1.22; color:var(--ink)}
+.slide-body{font-size:1rem; line-height:1.72; color:var(--ink-dim)}
+.slide-body h3{color:var(--ink); font-family:var(--serif); font-weight:600; font-size:1.08rem; margin:1.4rem 0 .55rem}
+.slide-body ul,.slide-body ol{padding-left:1.25rem}
+.slide-body li{margin-bottom:.5rem}
 .slide-body strong{color:var(--ink)}
-.slide-body table{width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.92rem}
-.slide-body th,.slide-body td{border:1px solid var(--line); padding:.5rem .6rem; text-align:left}
-.slide-body th{background:rgba(212,168,67,0.10); color:var(--ink)}
-.term{color:var(--navy-deep); background:var(--gold-soft); padding:.02rem .4rem; border-radius:5px; font-weight:600; font-size:.92em}
-[data-theme="light"] .term{color:#fff; background:#8a6a1f}
+.slide-body p{margin:0 0 .9rem}
+.slide-body table{width:100%; border-collapse:collapse; margin:1rem 0; font-size:.9rem; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.slide-body th,.slide-body td{border-bottom:1px solid var(--line); padding:.55rem .65rem; text-align:left}
+.slide-body th{background:var(--surface-2); color:var(--ink); font-weight:600}
+.slide-body tr:last-child td{border-bottom:none}
+.term{color:var(--on-gold); background:var(--gold-soft); padding:.03rem .4rem; border-radius:5px; font-weight:600; font-size:.92em}
 
-.terms-row{margin-top:1.2rem; display:flex; flex-wrap:wrap; gap:.4rem}
-.terms-row .chip{border:1px solid var(--line); color:var(--gold-soft); padding:.2rem .6rem; border-radius:20px; font-size:.76rem}
+.terms-row{margin-top:1.3rem; display:flex; flex-wrap:wrap; gap:.4rem; align-items:center}
+.terms-row .lbl{font-size:.72rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;margin-right:.2rem}
+.terms-row .chip{border:1px solid var(--line); background:var(--surface-2); color:var(--ink-dim); padding:.2rem .6rem; border-radius:20px; font-size:.76rem}
 
-.think-box{margin-top:1.4rem; background:rgba(212,168,67,0.07); border:1px dashed var(--gold); border-radius:var(--radius); padding:1rem 1.2rem}
-.think-box .label{font-weight:700; color:var(--gold-soft); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em}
+.think-box{margin-top:1.5rem; background:var(--surface-2); border-left:3px solid var(--gold); border-radius:0 var(--radius) var(--radius) 0; padding:.95rem 1.15rem}
+.think-box .label{font-weight:700; color:var(--ink); font-size:.8rem; display:flex; align-items:center; gap:.4rem; margin-bottom:.3rem}
+.think-box .body{color:var(--ink-dim); font-size:.93rem}
 
-.activity{margin-top:1.6rem; background:var(--blue-dark); border:1px solid var(--line); border-radius:var(--radius); padding:1.3rem}
-[data-theme="light"] .activity{background:#efe9d6}
-.activity .a-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold-soft); margin-bottom:.6rem; font-weight:700}
-.choice{display:block; width:100%; text-align:left; background:rgba(255,255,255,0.04); border:1px solid var(--line); color:var(--ink); padding:.6rem .8rem; border-radius:10px; margin-bottom:.5rem; cursor:pointer; font-size:.94rem}
-.choice:hover{border-color:var(--gold)}
-.choice.correct{background:rgba(46,204,113,0.18); border-color:var(--ok)}
-.choice.wrong{background:rgba(231,76,60,0.18); border-color:var(--err)}
-.feedback{margin-top:.6rem; padding:.6rem .8rem; border-radius:10px; font-size:.9rem}
-.feedback.ok{background:rgba(46,204,113,0.14); color:var(--ok)}
-.feedback.no{background:rgba(231,76,60,0.14); color:#f5a89f}
-textarea.fillin{width:100%; min-height:110px; background:rgba(0,0,0,0.2); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:.7rem; font-family:var(--sans); font-size:.92rem}
-[data-theme="light"] textarea.fillin{background:#fff}
-.save-note{font-size:.75rem; color:var(--ink-dim); margin-top:.4rem}
-.checklist label{display:flex; gap:.6rem; align-items:flex-start; margin-bottom:.5rem; font-size:.92rem}
-.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem}
-.match-col .m-item{background:rgba(255,255,255,0.04); border:1px solid var(--line); padding:.55rem .7rem; border-radius:9px; margin-bottom:.5rem; cursor:pointer; font-size:.9rem}
-.match-col .m-item.sel{border-color:var(--gold)}
-.match-col .m-item.locked{border-color:var(--ok); background:rgba(46,204,113,0.12); cursor:default}
+.activity{margin-top:1.7rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:1.3rem 1.4rem; box-shadow:var(--shadow)}
+.activity .a-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); margin-bottom:.7rem; font-weight:700; display:flex; align-items:center; gap:.4rem}
+.activity .a-label .n{background:var(--gold); color:var(--on-gold); border-radius:20px; padding:.05rem .55rem; font-family:var(--mono)}
+.activity p.q-text{font-weight:600; color:var(--ink); margin-bottom:.7rem}
+.choice{display:block; width:100%; text-align:left; background:var(--surface-2); border:1px solid var(--line); color:var(--ink); padding:.62rem .85rem; border-radius:10px; margin-bottom:.5rem; cursor:pointer; font-size:.92rem}
+.choice:hover:not(:disabled){border-color:var(--gold)}
+.choice:disabled{cursor:default}
+.choice.correct{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.choice.wrong{background:var(--err-bg); border-color:var(--err); color:var(--err)}
+.feedback{margin-top:.6rem; padding:.6rem .8rem; border-radius:10px; font-size:.88rem; display:flex; gap:.5rem; align-items:flex-start}
+.feedback.ok{background:var(--ok-bg); color:var(--ok)}
+.feedback.no{background:var(--err-bg); color:var(--err)}
+textarea.fillin{width:100%; min-height:110px; background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:.7rem; font-family:var(--sans); font-size:.9rem}
+.save-note{font-size:.74rem; color:var(--ink-dim); margin-top:.5rem; display:flex; align-items:center; gap:.35rem}
+.checklist label{display:flex; gap:.6rem; align-items:flex-start; margin-bottom:.55rem; font-size:.9rem; cursor:pointer}
+.checklist input{margin-top:.2rem; accent-color:var(--gold)}
+.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem}
+.match-col .m-item{background:var(--surface-2); border:1px solid var(--line); padding:.55rem .7rem; border-radius:9px; margin-bottom:.5rem; cursor:pointer; font-size:.88rem}
+.match-col .m-item.sel{border-color:var(--gold); background:var(--ok-bg)}
+.match-col .m-item.locked{border-color:var(--ok); background:var(--ok-bg); color:var(--ok); cursor:default}
 .calc-row{display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:.9rem}
-.calc-row label{display:flex; flex-direction:column; font-size:.78rem; color:var(--ink-dim); gap:.3rem}
-.calc-row input{background:rgba(0,0,0,0.2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:.45rem .6rem; width:150px}
-[data-theme="light"] .calc-row input{background:#fff}
-.calc-out{font-family:var(--mono); font-size:1.05rem; color:var(--gold-soft); background:rgba(212,168,67,0.08); padding:.7rem 1rem; border-radius:10px}
+.calc-row label{display:flex; flex-direction:column; font-size:.76rem; color:var(--ink-dim); gap:.3rem}
+.calc-row input{background:var(--surface-2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:.45rem .6rem; width:150px}
+.calc-out{font-family:var(--mono); font-size:1rem; color:var(--ink); background:var(--surface-2); padding:.7rem 1rem; border-radius:10px; border:1px solid var(--line)}
+.qset-item{padding:1rem 0; border-top:1px solid var(--line)}
+.qset-item:first-child{border-top:none; padding-top:0}
+.qset-progress{font-size:.76rem;color:var(--ink-dim);margin-bottom:.9rem}
 
-details.notes{margin-top:1.4rem}
-details.notes summary{cursor:pointer; color:var(--gold-soft); font-size:.82rem}
-details.notes .n-body{margin-top:.5rem; font-size:.88rem; color:var(--ink-dim); border-left:2px solid var(--gold); padding-left:.8rem}
+details.notes{margin-top:1.6rem; background:var(--surface-2); border-radius:var(--radius); border:1px solid var(--line)}
+details.notes summary{cursor:pointer; color:var(--ink); font-size:.85rem; font-weight:600; padding:.7rem 1rem; list-style:none; display:flex; align-items:center; gap:.5rem}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary::before{content:"▸"; color:var(--gold); transition:transform .15s ease}
+details.notes[open] summary::before{transform:rotate(90deg)}
+details.notes .n-body{padding:0 1rem 1rem 2rem; font-size:.88rem; color:var(--ink-dim); line-height:1.6}
 
-/* controls */
-.controls{display:flex; align-items:center; gap:.6rem; padding:.7rem 1.2rem; border-top:1px solid var(--line); background:var(--navy-deep); flex-wrap:wrap}
-.controls .nav-btn{background:var(--gold); color:var(--navy-deep); border:none; font-weight:700; padding:.5rem 1rem; border-radius:9px; cursor:pointer; font-size:.86rem}
-.controls .nav-btn:disabled{opacity:.35; cursor:not-allowed}
-.controls .ghost{background:rgba(255,255,255,0.06); color:var(--ink); border:1px solid var(--line); padding:.5rem .7rem; border-radius:9px; cursor:pointer; font-size:.9rem}
-#counter{font-family:var(--mono); font-size:.82rem; color:var(--ink-dim); min-width:5em; text-align:center}
-.controls .spacer{flex:1}
+/* bottom docs-style prev/next */
+.lesson-nav{display:flex; gap:.9rem; padding:1.4rem clamp(1.1rem,5vw,3.4rem) 2rem; max-width:760px; margin:1rem auto 0; border-top:1px solid var(--line)}
+.lesson-nav a{flex:1; text-decoration:none; border:1px solid var(--line); border-radius:var(--radius-lg); padding:.9rem 1.1rem; color:var(--ink); background:var(--surface); transition:border-color .15s ease, transform .15s ease}
+.lesson-nav a:hover{border-color:var(--gold); transform:translateY(-1px)}
+.lesson-nav a.next{text-align:right; margin-left:auto}
+.lesson-nav .dir{display:block;font-size:.7rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+.lesson-nav .lbl{display:block;font-weight:600;font-family:var(--serif);font-size:1rem}
+.lesson-nav a.disabled{opacity:.35; pointer-events:none}
+
+/* legacy control bar (kept minimal, mobile-friendly) */
+.controls{display:none}
 
 /* search */
-#search-panel{position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:flex-start; justify-content:center; z-index:200; padding-top:8vh}
+#search-panel{position:fixed; inset:0; background:rgba(10,12,20,0.5); display:none; align-items:flex-start; justify-content:center; z-index:200; padding-top:8vh}
 #search-panel.open{display:flex}
-#search-results{background:var(--navy-deep); border:1px solid var(--line); border-radius:var(--radius); width:min(640px,92vw); max-height:70vh; overflow:auto; padding:1rem}
-#search-results .res{padding:.6rem .5rem; border-bottom:1px solid var(--line); cursor:pointer}
-#search-results .res:hover{background:rgba(212,168,67,0.1)}
-#search-results .res b{color:var(--gold-soft)}
+#search-results{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); width:min(640px,92vw); max-height:70vh; overflow:auto; padding:1rem; box-shadow:var(--shadow)}
+#search-results .res{padding:.65rem .5rem; border-bottom:1px solid var(--line); cursor:pointer; color:var(--ink)}
+#search-results .res:hover{background:var(--surface-2)}
+#search-results .res b{color:var(--gold)}
 
-footer.site{padding:.6rem 1.2rem; font-size:.75rem; color:var(--ink-dim); text-align:center; border-top:1px solid var(--line); background:var(--navy-deep)}
-footer.site a{color:var(--gold-soft)}
+footer.site{padding:.8rem 1.2rem; font-size:.74rem; color:var(--ink-dim); text-align:center; border-top:1px solid var(--line); background:var(--surface)}
+footer.site a{color:var(--gold)}
 
-/* toast */
-#toast{position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); background:var(--gold); color:var(--navy-deep); padding:.5rem 1rem; border-radius:20px; font-size:.82rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:300}
+#toast{position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:.55rem 1.1rem; border-radius:20px; font-size:.82rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:300}
 #toast.show{opacity:1}
 
-@media (max-width:880px){
-  nav.toc{position:fixed; left:0; top:52px; bottom:0; z-index:80; box-shadow:10px 0 30px rgba(0,0,0,0.4)}
+@media (max-width:900px){
+  nav.toc{position:fixed; left:0; top:53px; bottom:0; z-index:80; box-shadow:10px 0 30px rgba(0,0,0,0.25)}
   nav.toc.collapsed{margin-left:-100%}
   #search-box{width:100px}
+  .crumb{display:none}
+  .lesson-nav{flex-direction:column}
+  .lesson-nav a.next{margin-left:0}
 }
 
 @media print{
-  header.topbar, nav.toc, .controls, .progress-wrap, footer.site, #toast, #search-panel{display:none !important}
+  header.topbar, nav.toc, .lesson-nav, .progress-wrap, footer.site, #toast, #search-panel, .lesson-toolbar .icon-btn{display:none !important}
   body{background:#fff; color:#111}
-  .slide{page-break-after:always; max-width:100%}
-  .slide-body{color:#222}
+  .slide{max-width:100%}
   #slide-container{overflow:visible; height:auto}
   main.stage{overflow:visible}
 }
 
-.hero{max-width:980px;margin:0 auto;padding:3.2rem clamp(1rem,5vw,2rem) 1rem}
-.hero .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4vw,2.8rem);margin:.5rem 0 .8rem;line-height:1.15}
-.hero p.lede{font-size:1.05rem;line-height:1.65;color:var(--ink-dim);max-width:740px}
-.hero .stats{display:flex;gap:1.6rem;margin-top:1.4rem;flex-wrap:wrap}
-.hero .stat b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--gold-soft)}
-.hero .stat span{font-size:.76rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.08em}
-.wrap{max-width:980px;margin:0 auto;padding:1rem clamp(1rem,5vw,2rem) 3rem}
-.section-title{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:2.4rem 0 1rem;color:var(--ink)}
-.session-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
-.session-card{background:var(--blue-dark);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:.5rem;transition:border-color .2s ease,transform .2s ease}
-[data-theme="light"] .session-card{background:#efe9d6}
-.session-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.session-card .n{font-family:var(--mono);color:var(--gold-soft);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.session-card h3{margin:0;font-family:var(--serif);font-size:1.08rem;line-height:1.3;font-weight:600}
-.session-card .crit{font-size:.74rem;color:var(--ok);font-family:var(--mono)}
-.session-card .hrs{font-size:.76rem;color:var(--ink-dim)}
-.crit-table{width:100%;border-collapse:collapse;font-size:.92rem}
-.crit-table th,.crit-table td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
-.crit-table th{background:rgba(212,168,67,0.10)}
-.philosophy{background:var(--blue-dark);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.6rem;line-height:1.65;color:var(--ink-dim)}
-[data-theme="light"] .philosophy{background:#efe9d6}
-.philosophy strong{color:var(--ink)}
-.cta-row{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap}
-.cta{background:var(--gold);color:var(--navy-deep);border:none;font-weight:700;padding:.7rem 1.3rem;border-radius:9px;text-decoration:none;font-size:.92rem}
-.cta.ghost{background:rgba(255,255,255,0.06);color:var(--ink);border:1px solid var(--line)}
+body.home{background:var(--bg)}
+.home-shell{display:flex; flex:1; min-height:0}
+
+/* left course menu, mirrors the in-lesson sidebar so the whole site feels
+   like one continuous step-by-step guide */
+nav.home-menu{
+  width:288px; flex-shrink:0; background:var(--sidebar); color:#dfe2ee;
+  overflow-y:auto; padding:1.1rem .7rem 2rem;
+}
+nav.home-menu h2{font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:#8890a8; padding:.3rem .5rem; margin:1rem 0 .2rem}
+nav.home-menu h2:first-of-type{margin-top:0}
+nav.home-menu a.menu-item{
+  display:flex; align-items:center; gap:.55rem; width:100%; text-align:left; background:none;
+  border:none; color:#c3c8db; padding:.42rem .5rem; border-radius:8px; font-size:.83rem;
+  cursor:pointer; border-left:2px solid transparent; line-height:1.3; text-decoration:none;
+}
+nav.home-menu a.menu-item .num{font-family:var(--mono); font-size:.72rem; color:#7c84a0; width:1.4em; flex-shrink:0}
+nav.home-menu a.menu-item:hover{background:var(--sidebar-hover); color:#fff}
+
+main.home-main{flex:1; min-width:0; overflow-y:auto}
+
+.home-hero{padding:3.2rem clamp(1.2rem,5vw,3rem) 2rem; max-width:760px}
+.home-hero .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.home-hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4vw,2.7rem);margin:.6rem 0 .9rem;line-height:1.18;color:var(--ink)}
+.home-hero p.lede{font-size:1.04rem;line-height:1.68;color:var(--ink-dim);max-width:640px}
+.home-cta-row{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap;align-items:center}
+.cta{background:var(--gold);color:var(--on-gold);border:none;font-weight:700;padding:.75rem 1.4rem;border-radius:10px;text-decoration:none;font-size:.92rem;display:inline-block}
+.cta:hover{background:var(--gold-soft)}
+.cta.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cta.ghost:hover{border-color:var(--gold)}
+
+.home-wrap{max-width:760px;padding:0 clamp(1.2rem,5vw,3rem) 3.5rem}
+.home-section-title{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:2.2rem 0 1rem;color:var(--ink)}
+.home-lede-small{color:var(--ink-dim); font-size:.95rem; line-height:1.6; margin-bottom:1.2rem}
+
+.module-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface)}
+.module-row{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+.module-row:first-child{border-top:none}
+.module-row:hover{background:var(--surface-2)}
+.module-row .mnum{font-family:var(--mono);font-size:.78rem;color:var(--ink-dim);width:2.4em;flex-shrink:0}
+.module-row .mbody{flex:1;min-width:0}
+.module-row .mtitle{font-weight:600;font-size:.95rem;display:block}
+.module-row .msub{font-size:.78rem;color:var(--ink-dim);margin-top:.15rem}
+.module-row .mcheck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:transparent}
+.module-row .mcheck.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.module-row .arrow{color:var(--ink-dim);font-size:.9rem;flex-shrink:0}
+
+.home-stats-row{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.5rem}
+.home-stat b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--ink)}
+.home-stat span{font-size:.76rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em}
+
+@media (max-width:900px){
+  nav.home-menu{position:fixed; left:0; top:53px; bottom:0; z-index:80; box-shadow:10px 0 30px rgba(0,0,0,0.25); margin-left:-100%; transition:margin-left .2s ease}
+  nav.home-menu.open{margin-left:0}
+}
 </style>
 </head>
-<body>
+<body class="home">
 <header class="topbar">
-  <div class="brand"><span class="unit">Pearson BTEC HND Computing · Level 5</span><span class="title">Unit 35: Systems Analysis &amp; Design</span></div>
+  <button id="menu-toggle" class="icon-btn" aria-label="Toggle course menu" style="background:rgba(255,255,255,0.07);color:#fff;border-color:rgba(255,255,255,0.1)">☰</button>
+  <a href="index.html" class="brand"><span class="mark">SA</span><span><span class="unit">Step-by-step course</span><span class="title">Systems Analysis &amp; Design</span></span></a>
   <div class="topbar-spacer"></div>
-  <button id="theme-toggle" class="ghost">🌙 Dark</button>
+  <button id="theme-toggle">🌙 Dark</button>
 </header>
 
-<div id="resume-banner" style="display:none;align-items:center;gap:.8rem;justify-content:center;background:rgba(212,168,67,0.10);border-bottom:1px solid var(--line);padding:.6rem 1rem;font-size:.85rem">
+<div id="resume-banner" style="display:none;align-items:center;gap:.8rem;justify-content:center;background:var(--surface-2);border-bottom:1px solid var(--line);padding:.55rem 1rem;font-size:.85rem;color:var(--ink)">
   <span>You have progress saved in this browser.</span>
-  <a id="resume-link" href="#" style="color:var(--gold-soft);font-weight:700;text-decoration:none">Resume →</a>
+  <a id="resume-link" href="#" style="color:var(--gold);font-weight:700;text-decoration:none">Continue →</a>
 </div>
 
-<section class="hero">
-  <div class="eyebrow">12 sessions · 36 teaching hours · one continuous project</div>
-  <h1>One business idea, carried all the way to a signed-off design.</h1>
-  <p class="lede">This course does not teach systems analysis and design as separate boxes to tick. It follows the real life of a project  a business case is made, the current situation is investigated, a methodology is chosen and defended, requirements are pinned down, and a system is designed and signed off. Every session below produces a specific, named piece of assessment evidence.</p>
-  <div class="stats">
-    <div class="stat"><b>12</b><span>Sessions</span></div>
-    <div class="stat"><b>36</b><span>Teaching hours</span></div>
-    <div class="stat"><b>10</b><span>Criteria fully evidenced</span></div>
-  </div>
-  <div class="cta-row">
-    <a class="cta" href="session-01.html">Start Session 1 →</a>
-    <a class="cta ghost" href="#sessions">Browse all sessions</a>
-  </div>
-</section>
+<div class="home-shell">
+  <nav class="home-menu" id="home-menu" aria-label="All modules">
+    <h2>12 modules</h2>
+    <a class="menu-item" href="session-01.html"><span class="num">01</span><span>Project Launch: Why Systems Analysis &amp; Design Matters</span></a><a class="menu-item" href="session-02.html"><span class="num">02</span><span>Building the Business Case (Part 1): Vision, Goals &amp; Feasibility</span></a><a class="menu-item" href="session-03.html"><span class="num">03</span><span>Building the Business Case (Part 2): Investigation &amp; Finishing Feasibility</span></a><a class="menu-item" href="session-04.html"><span class="num">04</span><span>Investigating the Current System: Requirements-Gathering Toolkit</span></a><a class="menu-item" href="session-05.html"><span class="num">05</span><span>Traditional Systems Development Life Cycle Methodologies</span></a><a class="menu-item" href="session-06.html"><span class="num">06</span><span>Agile Systems Analysis Methodologies</span></a><a class="menu-item" href="session-07.html"><span class="num">07</span><span>Comparing Methodologies: Strengths, Weaknesses, Transitions &amp; Selection</span></a><a class="menu-item" href="session-08.html"><span class="num">08</span><span>Deep-Dive Requirements Analysis for the Chosen Project</span></a><a class="menu-item" href="session-09.html"><span class="num">09</span><span>Selecting and Justifying a Methodology for the Live Project</span></a><a class="menu-item" href="session-10.html"><span class="num">10</span><span>Designing the System: Tools, Techniques & Application-Specific Approaches</span></a><a class="menu-item" href="session-11.html"><span class="num">11</span><span>Completing the System Design, Sign-Off & Effectiveness Review</span></a><a class="menu-item" href="session-12.html"><span class="num">12</span><span>Final Showcase, Portfolio Consolidation & Q&A</span></a>
+  </nav>
 
-<div class="wrap">
-  <h2 class="section-title">Design philosophy</h2>
-  <div class="philosophy">
-    <p><strong>Rather than teaching LO1 → LO2 → LO3 → LO4 in sequence</strong>, this plan follows the actual life of a project: a business idea arrives, a case is made for it, the current situation is investigated, a methodology is chosen and justified, requirements are pinned down, and finally a system is designed and signed off. Evaluation and critical comparison are threaded through the whole semester so students are comparing traditional vs agile <em>while living inside a real decision</em>, not as an abstract essay topic in week one.</p>
-    <p>Every session names the exact assessment criteria it feeds. By Session 12, <strong>P1–P4, M1–M4, and D1–D2</strong> are all fully evidenced through one continuous case-study project that each student or group selects in Session 1 and carries through to the end.</p>
-  </div>
+  <main class="home-main">
+    <section class="home-hero">
+      <div class="eyebrow">Free step-by-step tutorial · 12 modules · 128 lessons</div>
+      <h1>Learn Systems Analysis &amp; Design by building one real project</h1>
+      <p class="lede">Work through one continuous case study, module by module: pick a business problem, make the case for solving it, investigate how things work today, choose and defend a methodology, pin down requirements, and design a system that traces back to every one of them. Each lesson is short, hands-on, and checks your understanding before you move on.</p>
+      <div class="home-cta-row">
+        <a class="cta" href="session-01.html">Start Module 1 →</a>
+        <a class="cta ghost" href="#modules">See all modules</a>
+      </div>
+      <div class="home-stats-row">
+        <div class="home-stat"><b>12</b><span>Modules</span></div>
+        <div class="home-stat"><b>128</b><span>Lessons</span></div>
+        <div class="home-stat"><b id="overall-pct">0%</b><span>Your progress</span></div>
+      </div>
+    </section>
 
-  <h2 class="section-title">Where each criterion is produced</h2>
-  <table class="crit-table">
-    <tr><th>Criterion</th><th>Where covered</th></tr>
-    <tr><td>P1</td><td>Sessions 5, 6, 7</td></tr><tr><td>M1</td><td>Session 7</td></tr><tr><td>D1</td><td>Sessions 7, 11 (finalised)</td></tr><tr><td>P2</td><td>Sessions 2, 3</td></tr><tr><td>M2</td><td>Session 3</td></tr><tr><td>P3</td><td>Sessions 4, 8, 9</td></tr><tr><td>M3</td><td>Session 9</td></tr><tr><td>D2</td><td>Session 9</td></tr><tr><td>P4</td><td>Sessions 10, 11</td></tr><tr><td>M4</td><td>Session 11</td></tr>
-  </table>
+    <div class="home-wrap">
+      <h2 class="home-section-title" id="modules">Course modules</h2>
+      <p class="home-lede-small">Go in order — each module builds on evidence from the one before it. Your progress and quiz answers save automatically in this browser, so you can stop and pick up right where you left off.</p>
+      <ul class="module-list" style="list-style:none;padding:0;margin:0">
+        <li><a class="module-row" href="session-01.html" data-module="1"><span class="mnum">01</span><span class="mbody"><span class="mtitle">Project Launch: Why Systems Analysis &amp; Design Matters</span><span class="msub">12 lessons</span></span><span class="mcheck" data-check="1"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-02.html" data-module="2"><span class="mnum">02</span><span class="mbody"><span class="mtitle">Building the Business Case (Part 1): Vision, Goals &amp; Feasibility</span><span class="msub">12 lessons</span></span><span class="mcheck" data-check="2"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-03.html" data-module="3"><span class="mnum">03</span><span class="mbody"><span class="mtitle">Building the Business Case (Part 2): Investigation &amp; Finishing Feasibility</span><span class="msub">10 lessons</span></span><span class="mcheck" data-check="3"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-04.html" data-module="4"><span class="mnum">04</span><span class="mbody"><span class="mtitle">Investigating the Current System: Requirements-Gathering Toolkit</span><span class="msub">11 lessons</span></span><span class="mcheck" data-check="4"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-05.html" data-module="5"><span class="mnum">05</span><span class="mbody"><span class="mtitle">Traditional Systems Development Life Cycle Methodologies</span><span class="msub">10 lessons</span></span><span class="mcheck" data-check="5"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-06.html" data-module="6"><span class="mnum">06</span><span class="mbody"><span class="mtitle">Agile Systems Analysis Methodologies</span><span class="msub">12 lessons</span></span><span class="mcheck" data-check="6"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-07.html" data-module="7"><span class="mnum">07</span><span class="mbody"><span class="mtitle">Comparing Methodologies: Strengths, Weaknesses, Transitions &amp; Selection</span><span class="msub">10 lessons</span></span><span class="mcheck" data-check="7"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-08.html" data-module="8"><span class="mnum">08</span><span class="mbody"><span class="mtitle">Deep-Dive Requirements Analysis for the Chosen Project</span><span class="msub">9 lessons</span></span><span class="mcheck" data-check="8"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-09.html" data-module="9"><span class="mnum">09</span><span class="mbody"><span class="mtitle">Selecting and Justifying a Methodology for the Live Project</span><span class="msub">10 lessons</span></span><span class="mcheck" data-check="9"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-10.html" data-module="10"><span class="mnum">10</span><span class="mbody"><span class="mtitle">Designing the System: Tools, Techniques & Application-Specific Approaches</span><span class="msub">11 lessons</span></span><span class="mcheck" data-check="10"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-11.html" data-module="11"><span class="mnum">11</span><span class="mbody"><span class="mtitle">Completing the System Design, Sign-Off & Effectiveness Review</span><span class="msub">10 lessons</span></span><span class="mcheck" data-check="11"></span><span class="arrow">›</span></a></li><li><a class="module-row" href="session-12.html" data-module="12"><span class="mnum">12</span><span class="mbody"><span class="mtitle">Final Showcase, Portfolio Consolidation & Q&A</span><span class="msub">11 lessons</span></span><span class="mcheck" data-check="12"></span><span class="arrow">›</span></a></li>
+      </ul>
 
-  <h2 id="sessions" class="section-title">All sessions</h2>
-  <div class="session-grid">
-    <a class="session-card" href="session-01.html"><span class="n">Session 01</span><h3>Project Launch: Why Systems Analysis &amp; Design Matters</h3><span class="hrs">3 hours</span><span class="crit">Foundational</span></a><a class="session-card" href="session-02.html"><span class="n">Session 02</span><h3>Building the Business Case (Part 1): Vision, Goals &amp; Feasibility</h3><span class="hrs">3 hours</span><span class="crit">P2 (started)</span></a><a class="session-card" href="session-03.html"><span class="n">Session 03</span><h3>Building the Business Case (Part 2): Investigation &amp; Finishing Feasibility</h3><span class="hrs">3 hours</span><span class="crit">P2 (completed), M2</span></a><a class="session-card" href="session-04.html"><span class="n">Session 04</span><h3>Investigating the Current System: Requirements-Gathering Toolkit</h3><span class="hrs">3 hours</span><span class="crit">P3 (started)</span></a><a class="session-card" href="session-05.html"><span class="n">Session 05</span><h3>Traditional Systems Development Life Cycle Methodologies</h3><span class="hrs">3 hours</span><span class="crit">P1 (started)</span></a><a class="session-card" href="session-06.html"><span class="n">Session 06</span><h3>Agile Systems Analysis Methodologies</h3><span class="hrs">3 hours</span><span class="crit">P1 (continued)</span></a><a class="session-card" href="session-07.html"><span class="n">Session 07</span><h3>Comparing Methodologies: Strengths, Weaknesses, Transitions &amp; Selection</h3><span class="hrs">3 hours</span><span class="crit">P1 (completed), M1, D1 (started)</span></a><a class="session-card" href="session-08.html"><span class="n">Session 08</span><h3>Deep-Dive Requirements Analysis for the Chosen Project</h3><span class="hrs">3 hours</span><span class="crit">P3 (continued)</span></a><a class="session-card" href="session-09.html"><span class="n">Session 09</span><h3>Selecting and Justifying a Methodology for the Live Project</h3><span class="hrs">3 hours</span><span class="crit">P3 (completed), M3, D2</span></a><a class="session-card" href="session-10.html"><span class="n">Session 10</span><h3>Designing the System: Tools, Techniques & Application-Specific Approaches</h3><span class="hrs">3 hours</span><span class="crit">P4 (started)</span></a><a class="session-card" href="session-11.html"><span class="n">Session 11</span><h3>Completing the System Design, Sign-Off & Effectiveness Review</h3><span class="hrs">3 hours</span><span class="crit">P4 (completed), M4, D1 (finalised)</span></a><a class="session-card" href="session-12.html"><span class="n">Session 12</span><h3>Final Showcase, Portfolio Consolidation & Q&A</h3><span class="hrs">3 hours</span><span class="crit">Consolidation of P1–P4, M1–M4, D1–D2</span></a>
-  </div>
+      <h2 class="home-section-title">What you'll be able to do</h2>
+      <p class="home-lede-small">By the end of the course, you'll have produced — for a project of your own choosing — a feasibility study, a compared and justified methodology choice, a full requirements document, and a signed-off system design. Assessment criteria are tagged inline wherever they're relevant, mapped below.</p>
+      <div><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">P1</b> · Modules 5, 6, 7</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">M1</b> · Module 7</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">D1</b> · Modules 7, 11</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">P2</b> · Modules 2, 3</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">M2</b> · Module 3</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">P3</b> · Modules 4, 8, 9</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">M3</b> · Module 9</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">D2</b> · Module 9</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">P4</b> · Modules 10, 11</span><span class="chip" style="border:1px solid var(--line);background:var(--surface-2);color:var(--ink-dim);padding:.2rem .6rem;border-radius:20px;font-size:.76rem;margin:0 .3rem .3rem 0;display:inline-block"><b style="color:var(--ink)">M4</b> · Module 11</span></div>
+    </div>
+  </main>
 </div>
 
-<footer class="site">Unit 35: Systems Analysis &amp; Design  Pearson BTEC HND Computing (Level 5) · Interactive lecture &amp; learning resource · Click a session to begin. Your progress, bookmarks and activity answers save automatically in this browser.</footer>
+<footer class="site">Systems Analysis &amp; Design — a step-by-step course · 12 modules · 128 lessons · Your progress saves automatically in this browser.</footer>
 
 <script>
 (function(){
+  var MODULE_COUNTS = {"1": 12, "2": 12, "3": 10, "4": 11, "5": 10, "6": 12, "7": 10, "8": 9, "9": 10, "10": 11, "11": 10, "12": 11};
+
   var savedTheme = localStorage.getItem('u35_theme');
-  if (savedTheme === 'light'){ document.documentElement.setAttribute('data-theme','light'); document.getElementById('theme-toggle').textContent='☀️ Light'; }
+  if (savedTheme === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); document.getElementById('theme-toggle').textContent='☀️ Light'; }
   document.getElementById('theme-toggle').addEventListener('click', function(){
     var cur = document.documentElement.getAttribute('data-theme');
-    var next = cur === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next === 'light' ? 'light' : '');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next === 'dark' ? 'dark' : '');
     localStorage.setItem('u35_theme', next);
-    document.getElementById('theme-toggle').textContent = next === 'light' ? '🌙 Dark' : '☀️ Light';
+    document.getElementById('theme-toggle').textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
   });
-  // resume: highlight last-visited session if any progress recorded
-  try{
-    var latest = null, latestN = null;
-    for (var n=1;n<=12;n++){
-      var raw = localStorage.getItem('u35_'+n);
-      if (raw){ latestN = n; }
-    }
-    if (latestN){
-      var el = document.getElementById('resume-banner');
-      var link = document.getElementById('resume-link');
-      link.href = 'session-' + String(latestN).padStart(2,'0') + '.html';
-      link.textContent = 'Resume Session ' + latestN + ' →';
-      el.style.display = 'flex';
-    }
-  }catch(e){}
+
+  document.getElementById('menu-toggle').addEventListener('click', function(){
+    document.getElementById('home-menu').classList.toggle('open');
+  });
+
+  function moduleProgress(n){
+    var raw = localStorage.getItem('u35_'+n);
+    var count = MODULE_COUNTS[n] || 0;
+    if (!raw || !count) return 0;
+    try{
+      var st = JSON.parse(raw);
+      var done = Object.keys(st.done||{}).filter(function(k){return st.done[k];}).length;
+      return Math.round((done/count)*100);
+    }catch(e){ return 0; }
+  }
+
+  // paint per-module checkmarks + find most recent module with progress
+  var latestN = null, totalPct = 0;
+  for (var n=1;n<=12;n++){
+    var pct = moduleProgress(n);
+    totalPct += pct;
+    var el = document.querySelector('[data-check="'+n+'"]');
+    if (el && pct >= 100){ el.classList.add('done'); el.textContent = '✓'; }
+    if (localStorage.getItem('u35_'+n)) latestN = n;
+  }
+  var overall = Math.round(totalPct/12);
+  var overallEl = document.getElementById('overall-pct');
+  if (overallEl) overallEl.textContent = overall + '%';
+
+  if (latestN){
+    var banner = document.getElementById('resume-banner');
+    var link = document.getElementById('resume-link');
+    link.href = 'session-' + String(latestN).padStart(2,'0') + '.html';
+    link.textContent = 'Continue Module ' + latestN + ' →';
+    banner.style.display = 'flex';
+  }
 })();
 </script>
 </body>
